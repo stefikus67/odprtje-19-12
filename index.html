@@ -1,0 +1,780 @@
+<!doctype html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#0D0B0A">
+<title>Isti grad. Novo ime. Sobota, 19. 12., od 17.00</title>
+<meta name="description" content="Kavarna v gradu Tivoli se znova odpira. Sobota, 19. 12. 2026, od 17.00. Ob 18.30 novo ime, potem DJ. Vstop prost.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="sl_SI">
+<meta property="og:title" content="Isti grad. Novo ime.">
+<meta property="og:description" content="Sobota, 19. 12., od 17.00, Grad Tivoli. Ob 18.30 novo ime, potem DJ. Vstop prost.">
+<!-- site-url: written by tools/set_site_url.py from siteUrl in config.js. Link previews need absolute URLs; every other path on the page is relative. -->
+<link rel="canonical" href="https://tivoli.kaval.group/">
+<meta property="og:url" content="https://tivoli.kaval.group/">
+<meta property="og:image" content="https://tivoli.kaval.group/assets/og.jpg">
+<!-- /site-url -->
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Isti grad. Novo ime. Sobota, 19. 12., od 17.00, Grad Tivoli.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="config.js"></script>
+<link rel="preload" href="assets/fonts/InterTight-ExtraBold.woff" as="font" type="font/woff" crossorigin>
+<style>
+/* base: mechanics only (no colours, no type). Each direction brings its own look below. */
+@font-face{font-family:'Archivo';font-style:normal;font-weight:500 900;font-stretch:62% 125%;font-display:swap;src:url(assets/fonts/archivo-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+@font-face{font-family:'Archivo';font-style:normal;font-weight:500 900;font-stretch:62% 125%;font-display:swap;src:url(assets/fonts/archivo-ext.woff2) format('woff2');unicode-range:U+0100-017F}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{overflow-x:hidden;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+a{color:inherit}
+.page{max-width:560px;margin:0 auto;position:relative}
+.pad{padding-left:max(var(--pad),env(safe-area-inset-left));padding-right:max(var(--pad),env(safe-area-inset-right))}
+.f{margin-top:24px;border:0;min-width:0}
+.lbl{display:block;margin-bottom:9px;padding:0}
+.inp{display:block;width:100%;font:inherit;height:58px;padding:0 14px;-webkit-appearance:none;appearance:none}
+.f:has(.err:not([hidden])) .hint{display:none}
+.pick input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
+.pick span{display:flex;align-items:center;justify-content:center;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.count{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.count .pick span{height:58px;font-variant-numeric:tabular-nums}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags .pick span{height:48px;padding:0 16px}
+.hp{position:absolute!important;left:-10000px!important;top:auto;width:1px;height:1px;overflow:hidden}
+.go{position:relative;display:block;width:100%;border:0;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.go[disabled]{cursor:progress}
+.go .lab{display:inline-flex;align-items:center;gap:12px}
+.spin{width:20px;height:20px;border-radius:50%;border:3px solid currentColor;border-top-color:transparent;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.status:empty{display:none}
+.crewlive{height:0;transition:height .2s ease-out}
+.crewlive:not(:empty){height:92px;margin-top:14px}
+.crew svg,.crewlive svg,.waver svg{display:block;height:100%;width:auto;max-width:100%;overflow:visible}
+.crew path,.crewlive path,.waver path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.crew .face,.crewlive .face,.waver .face{stroke:none}
+.waver{position:absolute;right:max(14px,env(safe-area-inset-right));bottom:0;height:96px}
+.crew{margin:22px 0 0;height:150px}
+.btns{display:grid;gap:10px;margin-top:14px}
+.btn{display:flex;align-items:center;justify-content:center;min-height:58px;padding:10px 16px;text-decoration:none;text-align:center}
+.escape{margin-top:10px}
+.escape button,.escape input{width:100%;min-height:52px;font:inherit;padding:10px 12px}
+.signup{width:100%;margin-top:22px}
+.after{display:flex;flex-wrap:wrap;column-gap:26px}
+.linkbtn{display:inline-flex;align-items:center;min-height:48px;margin-top:18px;background:none;border:0;font:inherit;color:inherit;cursor:pointer;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.maplink{display:inline-flex;align-items:center;min-height:44px}
+.priv p+p{margin-top:8px}
+.ring{position:relative;padding:0 3px;white-space:nowrap}
+.ring svg{position:absolute;left:-11px;top:-8px;width:calc(100% + 22px);height:calc(100% + 16px);overflow:visible;pointer-events:none}
+.ring path{fill:none;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:no-preference){
+  .draw path{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .5s ease-out forwards}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  .draw .face,.draw .tag{opacity:0;animation:fade .2s ease-out forwards}
+  @keyframes fade{to{opacity:1}}
+}
+@media (prefers-reduced-motion:reduce){.crewlive{transition:none}}
+/* A2 "Cenik v temi" (11.12.2026): direction A as a night remix of the cenik 10x19. Inter Tight like the cenik,
+   a vertical title band per section in its own cenik colour (brightened for black), dotted leaders, bold tabular times. */
+@font-face{font-family:'Inter Tight';font-weight:500;font-style:normal;font-display:swap;src:url(assets/fonts/InterTight-Medium.woff) format('woff')}
+@font-face{font-family:'Inter Tight';font-weight:600;font-style:normal;font-display:swap;src:url(assets/fonts/InterTight-SemiBold.woff) format('woff')}
+@font-face{font-family:'Inter Tight';font-weight:700;font-style:normal;font-display:swap;src:url(assets/fonts/InterTight-Bold.woff) format('woff')}
+@font-face{font-family:'Inter Tight';font-weight:800;font-style:normal;font-display:swap;src:url(assets/fonts/InterTight-ExtraBold.woff) format('woff')}
+:root{--bg:#0D0B0A;--ink:#F3EEE6;--mute:rgba(243,238,230,.74);--line:rgba(243,238,230,.16);--field:#1A1715;
+  --orange:#FF7A3D;--pink:#F25C9A;--violet:#9B7BFF;--yellow:#F5C542;--sky:#4FC3F7;--green:#4ED39A;--slate:#8E9AC4;
+  --vt:6px;--pad:18px;--c:var(--orange)}
+body{font-family:'Inter Tight',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;font-weight:500;font-size:17px;line-height:1.42;background:var(--bg);color:var(--ink)}
+@media (max-width:359px){:root{--pad:14px}}
+
+/* the cenik's vertical title band, one colour per section; the word follows you down long sections */
+.sec{position:relative;padding-left:var(--vt)}
+.vt{position:absolute;left:0;top:0;bottom:0;width:var(--vt);background:var(--c)}
+.vt span{display:none!important;position:sticky;top:18px;display:block;margin:0 auto;width:1em;writing-mode:vertical-rl;transform:rotate(180deg);font:800 42px/1 'Inter Tight';letter-spacing:-.04em;color:var(--bg);white-space:nowrap}
+@media (max-width:359px){.vt span{font-size:36px}}
+.gt{font-weight:700;font-size:15px;letter-spacing:.03em;color:var(--c)}
+h1,.band h2,.priv h2,.cal h3{font-weight:800;letter-spacing:-.045em;line-height:.9}
+
+/* 1. top: orange */
+.top{--c:var(--orange);background:radial-gradient(90% 55% at 100% 0,rgba(155,123,255,.20),transparent 70%),radial-gradient(80% 50% at 10% 100%,rgba(255,122,61,.16),transparent 70%)}
+.top .pad{padding-top:40px;padding-bottom:42px}
+h1{margin-top:16px;font-size:clamp(44px,14.6vw,82px)}
+h1 span{display:block;color:var(--orange);text-shadow:0 0 30px rgba(255,122,61,.45)}
+.lede{margin-top:24px;font-size:19px;line-height:1.34;max-width:21em}
+.tease{margin-top:14px;padding:12px 14px;border:2px dashed rgba(255,122,61,.7);border-radius:12px;font-size:17px;line-height:1.35;max-width:21em}
+.tease b{color:var(--orange);font-weight:800}
+.jump{display:inline-flex;align-items:center;justify-content:center;gap:10px;margin-top:30px;height:60px;padding:0 26px;border-radius:14px;background:var(--orange);color:var(--bg);font-weight:800;font-size:26px;letter-spacing:-.02em;text-decoration:none;box-shadow:0 10px 34px rgba(255,122,61,.35)}
+.jump svg{width:20px;height:20px}
+.jump:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+
+/* 2. programme: pink, rows like the cenik (dotted leader, bold tabular time) */
+.prog{--c:var(--pink);border-top:1px solid var(--line)}
+.prog .pad{padding-top:34px;padding-bottom:40px}
+.rows{list-style:none;margin-top:14px}
+.r{display:flex;align-items:baseline;gap:8px;padding:6px 0}
+.r b{font-weight:700;font-size:clamp(24px,7.6vw,32px);letter-spacing:-.025em;white-space:nowrap}
+.r .f{flex:1 1 12px;min-width:12px;border-bottom:3px dotted rgba(242,92,154,.55);transform:translateY(-6px)}
+.r .p{font-weight:800;font-size:clamp(24px,7.6vw,32px);letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.r .hot{color:var(--pink);text-shadow:0 0 22px rgba(242,92,154,.5)}
+.where{margin-top:28px;font-size:16px;line-height:1.42;color:var(--mute)}
+.where b{display:block;color:var(--ink);font-weight:800;font-size:22px;letter-spacing:-.02em;line-height:1.05;margin-bottom:6px}
+.maplink{margin-top:4px;font-weight:700;color:var(--pink);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.maplink:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+
+/* 3. sign-up: violet */
+#ask{--c:var(--violet);border-top:1px solid var(--line);background:radial-gradient(80% 40% at 100% 0,rgba(155,123,255,.16),transparent 70%)}
+#done{--c:var(--green);border-top:1px solid var(--line);background:radial-gradient(80% 40% at 100% 0,rgba(78,211,154,.14),transparent 70%)}
+#over{--c:var(--yellow);border-top:1px solid var(--line)}
+.band{position:relative;padding-top:36px;padding-bottom:6px}
+.band h2{font-size:clamp(46px,14.6vw,80px);color:var(--c)}
+.band p{margin-top:12px;font-size:18px;max-width:17em}
+#ask .band h2{padding-right:58px}
+#done .band h2{font-size:clamp(40px,11.5vw,72px);overflow-wrap:anywhere}   /* breaker 11.12: long first names no longer widen the page */
+.note a,.priv a,.foot a{padding-block:13px}   /* breaker 11.12: taller tap area, same layout */
+#ask .band p{padding-right:64px}
+#over .band{padding-bottom:40px}
+.waver path,.crew path,.crewlive path{stroke:var(--ink)}
+.waver .face,.crew .face,.crewlive .face{fill:var(--ink)}
+.waver{right:max(10px,env(safe-area-inset-right));height:88px}
+form{padding-top:4px;padding-bottom:42px}
+.lbl{font-weight:700;font-size:17px}
+.opt{font-weight:500;color:var(--mute)}
+.inp{font-size:19px;font-weight:600;color:var(--ink);background:var(--field);border:2px solid rgba(243,238,230,.38);border-radius:12px}
+.inp:focus{outline:3px solid var(--c);outline-offset:1px;border-color:var(--c)}
+.inp[aria-invalid=true]{border-color:var(--pink);box-shadow:0 0 0 2px var(--pink)}
+.inp::placeholder{color:rgba(243,238,230,.42)}
+.hint{margin-top:8px;font-size:15px;color:var(--mute)}
+.err{display:inline-block;margin-top:9px;padding:4px 9px;border-radius:6px;background:var(--pink);color:var(--bg);font-size:15px;font-weight:700}
+.count .pick span{border:2px solid rgba(243,238,230,.5);border-radius:12px;color:var(--ink);font-weight:800;font-size:26px}
+.count[aria-invalid=true] .pick span{border-color:var(--pink)}
+.tags .pick span{border:2px solid rgba(243,238,230,.45);border-radius:999px;color:var(--ink);font-weight:600;font-size:16px}
+.pick input:checked+span{background:var(--c);border-color:var(--c);color:var(--bg)}
+.pick input:focus-visible+span{outline:3px solid var(--ink);outline-offset:3px}
+.note{margin-top:28px;font-size:15px;color:var(--mute)}
+.note a{font-weight:700;color:var(--ink)}
+.go{height:72px;margin-top:12px;border-radius:14px;background:var(--violet);color:var(--bg);font-weight:800;font-size:34px;letter-spacing:-.03em;line-height:1;box-shadow:0 12px 36px rgba(155,123,255,.38)}
+.go:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.go:active{transform:translateY(2px)}
+.status{margin-top:14px;font-size:16px;font-weight:600;line-height:1.4}
+.status.bad{padding:8px 12px;border-radius:8px;background:var(--pink);color:var(--bg)}
+
+/* 4. thank-you: green */
+#done > .pad{padding-bottom:42px}
+.done-line{margin-top:18px;font-weight:700;font-size:19px}
+.done-sub{margin-top:4px;color:var(--mute)}
+.cal{margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
+.cal h3{font-size:30px}
+.btn{border-radius:12px;background:var(--ink);color:var(--bg);font-weight:700;font-size:17px}
+.btn.primary{background:var(--green)}
+.btn:focus-visible,.linkbtn:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.escape button,.escape input{border-radius:12px;border:2px solid rgba(243,238,230,.5);background:transparent;color:var(--ink);font-weight:700;font-size:16px}
+.linkbtn{font-weight:700}
+
+/* 5. small print: slate */
+.fine{--c:var(--slate);border-top:1px solid var(--line)}
+.priv{padding-top:34px;font-size:14.5px;line-height:1.55;color:var(--mute);max-width:36em}
+.priv h2{font-size:30px;color:var(--ink);margin-bottom:10px}
+.priv a,.foot a{font-weight:700;color:var(--ink)}
+.foot{margin-top:24px;padding-bottom:30px;font-size:14.5px;color:rgba(243,238,230,.62)}
+/* 11.12 Stepan: desktop rebuilt. Full-bleed colour sections, content on a 1240 grid, cenik strip on the left edge */
+@media (min-width:1024px){
+  :root{--vt:14px;--pad:clamp(56px,6vw,96px)}
+  body{font-size:18px}
+  .page{max-width:none}
+  .sec>.pad,.sec>.band,.sec>form{box-sizing:border-box;width:100%;max-width:calc(1360px + 2*var(--pad));margin-left:auto;margin-right:auto}
+
+  /* hero: one screen, the headline is the poster */
+  .top{min-height:min(92vh,960px);display:flex;align-items:center;
+       background:radial-gradient(55% 70% at 100% 0,rgba(155,123,255,.22),transparent 70%),radial-gradient(45% 60% at 0 100%,rgba(255,122,61,.18),transparent 70%)}
+  .top .pad{display:grid;grid-template-columns:1.1fr 1fr auto;column-gap:56px;align-items:end;padding-top:72px;padding-bottom:80px}
+  .top .gt{grid-column:1/-1;font-size:20px}
+  .top h1{grid-column:1/-1;margin-top:24px;font-size:min(calc((100vw - 2*var(--pad) - var(--vt)) / 8.3),163px);line-height:.9;white-space:nowrap}
+  .top h1 span{display:inline;margin-left:.2em}
+  .top .lede{grid-column:1;margin-top:64px;font-size:clamp(22px,1.9vw,30px);line-height:1.28;max-width:19em}
+  .top .tease{grid-column:2;grid-row:3;margin-top:64px;justify-self:start;font-size:clamp(17px,1.35vw,21px);padding:16px 20px;max-width:24em}
+  .top .jump{grid-column:3;grid-row:3;margin-top:64px;justify-self:end;height:72px;padding:0 36px;font-size:30px}
+
+  /* programme: a timeline across the width */
+  .prog .pad{padding-top:88px;padding-bottom:96px}
+  .prog .gt{font-size:20px}
+  .rows{display:grid;grid-template-columns:repeat(4,1fr);column-gap:40px;margin-top:36px}
+  .r{flex-direction:column-reverse;align-items:flex-start;gap:14px;padding:0}
+  .r .f{flex:none;width:100%;transform:none}
+  .r .p{font-size:clamp(48px,4.6vw,72px);letter-spacing:-.035em;line-height:1}
+  .r b{font-size:26px;white-space:normal}
+  .where{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 24px;margin-top:64px;padding-top:28px;border-top:1px solid var(--line);font-size:18px}
+  .where b{display:inline;margin:0;font-size:26px}
+  .where br{display:none}
+
+  /* sign-up: heading row, then a two-column form */
+  .band{padding-top:88px;padding-bottom:12px}
+  .band h2{font-size:clamp(96px,9vw,150px)}
+  .band p{font-size:22px;max-width:none}
+  .waver{right:var(--pad);height:140px}
+  #ask form{display:grid;grid-template-columns:1fr 1fr;column-gap:48px;align-items:start;padding-top:16px;padding-bottom:96px}
+  #ask form>.f{margin-top:36px}
+  #ask form>.note,#ask form>.status{grid-column:1/-1}
+  #ask form>.go{grid-column:1;width:100%}
+  .inp{min-height:64px}
+
+  #done>.pad{padding-bottom:96px}
+  #done .btns{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+  #done .signup,#done .cal,#done .after{max-width:760px}
+  #over .band{padding-bottom:96px}
+
+  /* small print: title left, text right */
+  .fine>.pad{padding-top:72px}
+  .priv{display:grid;grid-template-columns:1fr 2fr;column-gap:64px;max-width:none;padding-top:0;font-size:15.5px}
+  .priv h2{grid-column:1;grid-row:1/span 3;font-size:44px}
+  .priv p{grid-column:2;max-width:44em}
+  .foot{margin-top:56px;padding:24px 0 40px;border-top:1px solid var(--line)}
+}
+</style>
+</head>
+<body>
+<div class="page">
+<main>
+  <header class="top sec">
+    <div class="vt" aria-hidden="true"><span>Odprtje</span></div>
+    <div class="pad">
+      <p class="gt">Sobota 19. 12. · od 17.00 · Grad Tivoli</p>
+      <h1>Isti grad.<span>Novo ime.</span></h1>
+      <p class="lede">Kavarna v gradu Tivoli se vrača. Z novim imenom in DJ duom Pick'n'Roll do 23.00.</p>
+      <p class="tease"><b>Ime izdamo ob 18.30.</b> Pridi pravočasno, da ga ne izveš iz storyjev.</p>
+      <a class="jump" href="#ask" data-jump>Prijava<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v16M5 12l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+  </header>
+
+  <section class="prog sec" aria-label="Program">
+    <div class="vt" aria-hidden="true"><span>Program</span></div>
+    <div class="pad">
+      <p class="gt">Sobota, 19. 12. 2026</p>
+      <ul class="rows">
+        <li class="r"><b>Začetek</b><i class="f" aria-hidden="true"></i><span class="p">17.00</span></li>
+        <li class="r"><b>Novo ime</b><i class="f" aria-hidden="true"></i><span class="p hot">18.30</span></li>
+        <li class="r"><b>DJ Pick'n'Roll</b><i class="f" aria-hidden="true"></i><span class="p">do 23.00</span></li>
+        <li class="r"><b>Vstop</b><i class="f" aria-hidden="true"></i><span class="p">prost</span></li>
+      </ul>
+      <p class="where"><b>Grad Tivoli, Pod turnom 3</b>V stavbi MGLC, na koncu Jakopičevega sprehajališča.<br>
+        <a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=Grad%20Tivoli%2C%20Pod%20turnom%203%2C%20Ljubljana" target="_blank" rel="noopener noreferrer">Odpri zemljevid</a></p>
+    </div>
+  </section>
+
+  <!-- sign-up -->
+  <section id="ask" class="sec" aria-labelledby="askTitle">
+    <div class="vt" aria-hidden="true"><span>Prijava</span></div>
+    <div class="band pad">
+      <div class="waver" id="waver" aria-hidden="true"></div>
+      <h2 id="askTitle">Prijavi se</h2>
+      <p>S prijavo nam pomagaš, da vemo, koliko vas bo.</p>
+    </div>
+    <form id="form" class="pad" novalidate>
+      <div class="f">
+        <label class="lbl" for="name">Ime in priimek</label>
+        <input class="inp" id="name" name="name" type="text" autocomplete="name" autocapitalize="words" maxlength="80" required aria-describedby="nameErr">
+        <p class="err" id="nameErr" hidden></p>
+      </div>
+      <div class="f">
+        <label class="lbl" for="phone">Telefon</label>
+        <input class="inp" id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="24" placeholder="041 234 567" required aria-describedby="phoneHint phoneErr">
+        <p class="hint" id="phoneHint">Oglasimo se, če se kaj spremeni, in te povabimo na naslednje dogodke.</p>
+        <p class="err" id="phoneErr" hidden></p>
+      </div>
+      <fieldset class="f" aria-describedby="countHint countErr">
+        <legend class="lbl">Koliko vas pride?</legend>
+        <div class="count" id="countChips">
+          <label class="pick"><input type="radio" name="count" value="1"><span>1</span></label>
+          <label class="pick"><input type="radio" name="count" value="2"><span>2</span></label>
+          <label class="pick"><input type="radio" name="count" value="3"><span>3</span></label>
+          <label class="pick"><input type="radio" name="count" value="4+" aria-label="4 ali več"><span>4+</span></label>
+        </div>
+        <div class="crewlive draw" id="crewLive" aria-hidden="true"></div>
+        <p class="hint" id="countHint">Štej tudi sebe.</p>
+        <p class="err" id="countErr" hidden></p>
+      </fieldset>
+      <fieldset class="f">
+        <legend class="lbl">Od kod veš za dogodek? <span class="opt">(neobvezno)</span></legend>
+        <div class="tags">
+          <label class="pick"><input type="checkbox" name="src" value="prijatelj"><span>Prijatelji</span></label>
+          <label class="pick"><input type="checkbox" name="src" value="Instagram"><span>Instagram</span></label>
+          <label class="pick"><input type="checkbox" name="src" value="faks"><span>Faks</span></label>
+          <label class="pick"><input type="checkbox" name="src" value="gimnazija"><span>Gimnazija</span></label>
+          <label class="pick"><input type="checkbox" name="src" value="drugo"><span>Drugo</span></label>
+        </div>
+      </fieldset>
+      <div class="hp" aria-hidden="true"><label>Spletna stran <input type="text" name="website" id="website" tabindex="-1" autocomplete="off"></label></div>
+      <p class="note">Podatke uporabimo samo za ta dogodek. <a href="#zasebnost">Več o zasebnosti</a></p>
+      <button class="go" id="go" type="submit"><span class="lab" id="goLab">Pridem</span></button>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
+
+  <!-- confirmation (also the calendar-only view behind #koledar) -->
+  <section id="done" class="sec" aria-labelledby="doneTitle" hidden>
+    <div class="vt" aria-hidden="true"><span>Se vidimo</span></div>
+    <div class="band pad">
+      <h2 id="doneTitle" tabindex="-1">Hvala!</h2>
+      <p id="doneBandSub">Se vidimo v soboto.</p>
+    </div>
+    <div class="pad">
+      <div class="crew" id="crew" aria-hidden="true"></div>
+      <p class="done-line" id="doneLine">Prijava je zabeležena.</p>
+      <p class="done-sub" id="doneSub">19. 12., od 17.00, Grad Tivoli.</p>
+      <button class="btn primary signup" id="signup" type="button" hidden>Prijavi se na odprtje</button>
+      <div class="cal" id="calBox">
+        <h3 id="calTitle">Dodaj v koledar</h3>
+        <p class="hint" id="calHint" hidden></p>
+        <div class="btns" id="calBtns"></div>
+        <div class="escape" id="escape" hidden></div>
+      </div>
+      <div class="after"><button class="linkbtn" id="edit" type="button">Popravi prijavo</button><button class="linkbtn" id="another" type="button">Prijavi še nekoga</button></div>
+    </div>
+  </section>
+
+
+  <!-- after the party -->
+  <section id="over" class="sec" hidden>
+    <div class="vt" aria-hidden="true"><span>Hvala</span></div>
+    <div class="band pad">
+      <h2>Odprtje je mimo.</h2>
+      <p>Prepozno za zabavo, ne pa za kavo. Se vidimo v kavarni.</p>
+    </div>
+  </section>
+
+
+  <div class="fine sec">
+    <div class="vt" aria-hidden="true"><span>Drobni tisk</span></div>
+    <div class="pad">
+    <section class="priv" id="zasebnost" aria-labelledby="privTitle">
+      <h2 id="privTitle">Zasebnost</h2>
+      <p>Upravljavec je Bid d.o.o., Tacenska cesta 95, 1000 Ljubljana (Kaval Group). Ime, telefon, število oseb in odgovor, od kod veš za dogodek, uporabimo za pripravo tega dogodka, da ti sporočimo, če se kaj spremeni, in da te povabimo na naslednje dogodke Kaval Group. Pravna podlaga je tvoja prijava (člen 6(1)(b) GDPR), za vabila na naslednje dogodke pa naš zakoniti interes (člen 6(1)(f) GDPR).</p>
+      <p>Podatki so v Googlovi preglednici, zunaj Kaval Group jih ne posredujemo. Hranimo jih, dokler ne zahtevaš izbrisa. Če vabil ne želiš več, nam piši in podatke izbrišemo. Vpogled, popravek, izbris, omejitev ali prenos zahtevaš na <a href="mailto:bienale@kaval-group.si">bienale@kaval-group.si</a>. Pritožbo lahko vložiš pri Informacijskem pooblaščencu.</p>
+      <p>Stran nima analitike in ne uporablja piškotkov. Ponudnik gostovanja strani lahko zaradi varnosti beleži IP-naslove obiskovalcev. Prijava ostane shranjena tudi v tem brskalniku, da jo lahko popraviš. Izbriše se, ko stran odpreš po dogodku.</p>
+    </section>
+    <footer class="foot">Kavarna v gradu Tivoli, Bid d.o.o., Kaval Group.<br>Vprašanja: <a href="mailto:bienale@kaval-group.si">bienale@kaval-group.si</a></footer>
+
+    </div>
+  </div>
+</main>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var C = window.RSVP_CONFIG || {};
+  var EVENT = {
+    title: 'Odprtje kavarne v gradu Tivoli',
+    startUtc: '20261219T160000Z',   // 17.00 Ljubljana (CET = UTC+1)
+    endUtc: '20261219T220000Z',     // 23.00
+    location: 'Grad Tivoli, Pod turnom 3, 1000 Ljubljana (stavba MGLC)',
+    details: 'Kavarna v gradu Tivoli se znova odpira. Ob 18.30 razkrijemo novo ime, potem igra DJ. Vstop je prost. Grad Tivoli, Pod turnom 3, na koncu Jakopičevega sprehajališča.'
+  };
+  var ICS_PATH = 'assets/odprtje.ics';
+  var CLOSE_AT = Date.UTC(2026, 11, 19, 22, 0, 0);   // 23.00 Ljubljana on the night: form closes, stored sign-up is wiped
+  var KEY = 'odprtje-19-12:v1';
+  var CAL_HASH = '#koledar';
+
+  var $ = function (id) { return document.getElementById(id); };
+  var ua = navigator.userAgent || '';
+  var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var isAndroid = /Android/i.test(ua);
+  var isInApp = /Instagram|FBAN|FBAV|FB_IAB|FBIOS|Messenger|Line\/|TikTok|musical_ly|Snapchat|Twitter/i.test(ua);
+  function calm() { try { return !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) { return false; } }
+
+  // ---------- storage (never trusted, never required; memory copy for blocked storage) ----------
+  var mem = null;
+  function sGet() { var v = null; try { v = JSON.parse(window.localStorage.getItem(KEY)); } catch (e) {} return v || mem; }
+  function sSet(v) { mem = v; try { window.localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {} }
+  function sDel() { mem = null; try { window.localStorage.removeItem(KEY); } catch (e) {} }
+
+  // ---------- validation (same rules as Code.gs) ----------
+  var INVISIBLE = /[\u200B-\u200F\u202A-\u202E\u2060-\u2069\uFEFF]/g;
+  function normName(s) {
+    s = String(s == null ? '' : s).replace(INVISIBLE, '').replace(/[\u0000-\u001F\u007F]/g, ' ').replace(/\s+/g, ' ').trim();
+    return Array.from(s).slice(0, 80).join('');
+  }
+  function nameOk(s) {
+    var letters = (s.match(/[A-Za-z\u00C0-\u024F\u0370-\u03FF\u0400-\u04FF]/g) || []).length;
+    try { letters = (s.match(new RegExp('\\p{L}', 'gu')) || []).length; } catch (e) {}   // old browsers: fallback above
+    return letters >= 2;
+  }
+  // Returns '+386xxxxxxxx' (Slovene), '+<digits>' (foreign) or null.
+  function normPhone(raw) {
+    var s = String(raw == null ? '' : raw).replace(INVISIBLE, '').replace(/[\u2010-\u2015\u2212]/g, '-').replace(/[\u00A0\u2007\u202F]/g, ' ').trim();
+    if (!s || s.length > 24) return null;
+    if (/[^\d\s+()\/.\-]/.test(s)) return null;
+    var plus = /^\+/.test(s);
+    if (s.slice(plus ? 1 : 0).indexOf('+') >= 0) return null;
+    var d = s.replace(/\D/g, '');
+    if (!plus && d.indexOf('00') === 0) { plus = true; d = d.slice(2); }
+    if (plus || /^386[1-9]\d{7}$/.test(d)) {
+      if (d.indexOf('386') === 0) {
+        var n = d.slice(3);
+        if (n.charAt(0) === '0') n = n.slice(1);           // "+386 041 ..." is a common slip
+        return /^[1-9]\d{7}$/.test(n) ? '+386' + n : null;
+      }
+      return (plus && /^[1-9]\d{7,14}$/.test(d)) ? '+' + d : null;
+    }
+    if (/^0[1-9]\d{7}$/.test(d)) return '+386' + d.slice(1);
+    return null;
+  }
+  window.__odprtje = { normPhone: normPhone, normName: normName, nameOk: nameOk };
+
+  function firstWord(n) {
+    var w = Array.from((n.split(' ')[0] || '')).slice(0, 30).join('');
+    return w ? w.charAt(0).toLocaleUpperCase('sl') + w.slice(1) : '';
+  }
+  function people(c) {
+    return c === '1' ? '1 oseba' : c === '2' ? '2 osebi' : c === '3' ? '3 osebe' : '4 ali več oseb';
+  }
+
+  // ---------- field errors ----------
+  function setErr(field, msg) {
+    var el = $(field + 'Err'), target = field === 'count' ? $('countChips') : $(field);
+    if (msg) { el.textContent = msg; el.hidden = false; target.setAttribute('aria-invalid', 'true'); }
+    else { el.textContent = ''; el.hidden = true; target.removeAttribute('aria-invalid'); }
+  }
+  function countVal() { var c = document.querySelector('input[name=count]:checked'); return c ? c.value : ''; }
+  function srcVal() {
+    return Array.prototype.map.call(document.querySelectorAll('input[name=src]:checked'), function (x) { return x.value; }).join(', ');
+  }
+  var MSG = {
+    nameEmpty: 'Vpiši ime in priimek.',
+    nameBad: 'Ime naj ima vsaj dve črki.',
+    phoneEmpty: 'Vpiši telefonsko številko.',
+    phoneBad: 'Številka ni pravilna. Primer: 041 234 567 ali +386 41 234 567. Tujo številko začni s + in klicno kodo države.',
+    count: 'Izberi, koliko vas pride.'
+  };
+  function checkName() {
+    var v = normName($('name').value);
+    setErr('name', !v ? MSG.nameEmpty : (nameOk(v) ? '' : MSG.nameBad));
+    return v && nameOk(v) ? v : null;
+  }
+  function checkPhone() {
+    var raw = $('phone').value.trim(), p = normPhone(raw);
+    setErr('phone', !raw ? MSG.phoneEmpty : (p ? '' : MSG.phoneBad));
+    return p;
+  }
+  function checkCount() { var c = countVal(); setErr('count', c ? '' : MSG.count); return c || null; }
+
+  $('name').addEventListener('blur', function () { if ($('name').value.trim()) checkName(); });
+  $('phone').addEventListener('blur', function () { if ($('phone').value.trim()) checkPhone(); });
+  $('name').addEventListener('input', function () { if (!$('nameErr').hidden) checkName(); });
+  $('phone').addEventListener('input', function () { if (!$('phoneErr').hidden) checkPhone(); });
+  var COUNT_HINT = 'Štej tudi sebe.', CREW_HINT = 'Cela ekipa? Top, kar pridite.';
+  function countHint() {
+    var v = countVal(); $('countHint').textContent = v === '4+' ? CREW_HINT : COUNT_HINT;
+    var cl = $('crewLive'); if (cl) { try { cl.innerHTML = v ? stickMen(v === '4+' ? 4 : parseInt(v, 10), true) : ''; } catch (e) {} }
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('input[name=count]'), function (r) {
+    r.addEventListener('change', function () { countHint(); if (!$('countErr').hidden) checkCount(); });
+  });
+
+  // ---------- hand-drawn stick men (same marker style as the GimKr story), one per guest ----------
+  var TAGS = document.documentElement.getAttribute('data-tags') === '1';   // direction C: everyone wears a name tag
+  function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  function smooth(p) {
+    var d = 'M' + p[0][0].toFixed(1) + ',' + p[0][1].toFixed(1), P = [p[0]].concat(p, [p[p.length - 1]]);
+    for (var i = 1; i < P.length - 2; i++) {
+      var a = P[i - 1], b = P[i], c = P[i + 1], e = P[i + 2];
+      d += ' C' + (b[0] + (c[0] - a[0]) / 6).toFixed(1) + ',' + (b[1] + (c[1] - a[1]) / 6).toFixed(1) + ' ' +
+        (c[0] - (e[0] - b[0]) / 6).toFixed(1) + ',' + (c[1] - (e[1] - b[1]) / 6).toFixed(1) + ' ' + c[0].toFixed(1) + ',' + c[1].toFixed(1);
+    }
+    return d;
+  }
+  function stickMen(n, wave) {
+    var R = rng(7), u = function (a, b) { return a + (b - a) * R(); }, out = [], delay = 0;
+    function path(d, w, cls) { out.push('<path pathLength="1"' + (cls ? ' class="' + cls + '"' : '') + ' d="' + d + '" stroke-width="' + (w + u(-.5, .5)).toFixed(1) + '" style="animation-delay:' + (delay += 0.045).toFixed(2) + 's"/>'); }
+    function jag(a, b, j) {
+      var L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, k = Math.max(3, Math.round(L / 11)), nx = -(b[1] - a[1]) / L, ny = (b[0] - a[0]) / L;
+      var pts = [];
+      for (var i = 0; i <= k; i++) { var t = i / k, o = (i > 0 && i < k) ? u(-j, j) : u(-j / 2, j / 2); pts.push([a[0] + (b[0] - a[0]) * t + nx * o, a[1] + (b[1] - a[1]) * t + ny * o]); }
+      return pts;
+    }
+    function line(a, b, j, cls) { path(smooth(jag(a, b, j || 1.1)), 3.6, cls); }
+    // Closed wobbly ring: no overshoot, no tail, so nothing sticks out of a head.
+    function circle(c, r, w, cls) {
+      var n = 10, a0 = u(0, 6.28), pts = [];
+      for (var i = 0; i < n; i++) { var g = a0 + i / n * 6.2832, rr = r * (1 + u(-.045, .045)); pts.push([c[0] + rr * Math.cos(g), c[1] + rr * Math.sin(g) * 1.04]); }
+      var d = 'M' + pts[0][0].toFixed(1) + ',' + pts[0][1].toFixed(1);
+      for (i = 0; i < n; i++) {
+        var a = pts[(i + n - 1) % n], b = pts[i], q = pts[(i + 1) % n], e = pts[(i + 2) % n];
+        d += ' C' + (b[0] + (q[0] - a[0]) / 6).toFixed(1) + ',' + (b[1] + (q[1] - a[1]) / 6).toFixed(1) + ' ' +
+          (q[0] - (e[0] - b[0]) / 6).toFixed(1) + ',' + (q[1] - (e[1] - b[1]) / 6).toFixed(1) + ' ' + q[0].toFixed(1) + ',' + q[1].toFixed(1);
+      }
+      path(d + 'Z', w || 3.4, cls);
+    }
+    // wave = the last man waves: upper arm out to the side, elbow bent, forearm up well clear of the head, two small motion marks
+    var h = 140, d = 86, feet = h + 6 + (wave ? 4 : 0), x0 = 34, cx = [];
+    for (var i = 0; i < n; i++) cx.push(x0 + i * d);
+    var joints = []; for (i = 0; i < n - 1; i++) joints.push([(cx[i] + cx[i + 1]) / 2, feet - .45 * h]);
+    for (i = 0; i < n; i++) {
+      var x = cx[i], sh = [x, feet - .76 * h], hip = [x, feet - .42 * h], hc = [x + 1, feet - .88 * h - 2], r = .085 * h, st = .11 * h * (i % 2 ? .8 : 1);
+      circle(hc, r, 0, 'head');
+      line([x, feet - .79 * h + 2], hip, 1.1, 'neck');
+      if (TAGS) out.push('<rect class="tag" x="' + (x - 11) + '" y="' + (feet - .7 * h).toFixed(1) + '" width="22" height="15" rx="2.5"/><rect class="tag tagw" x="' + (x - 8.5) + '" y="' + (feet - .7 * h + 5.5).toFixed(1) + '" width="17" height="7" rx="1"/>');
+      line(hip, [x + st, feet]); line(hip, [x - st, feet - 2]);
+      line([x + st, feet], [x + st + 8, feet]); line([x - st, feet - 2], [x - st + 8, feet - 2]);
+      line(sh, i > 0 ? joints[i - 1] : [x - .15 * h, feet - .4 * h], 1.3);
+      if (i === n - 1 && wave) {
+        var el = [x + .21 * h, feet - .66 * h], hand = [x + .3 * h, feet - .97 * h];
+        // one stroke shoulder -> elbow -> hand, like a marker that never lifts
+        var a1 = jag(sh, el, 1), a2 = jag(el, hand, 1);
+        path(smooth(a1.concat(a2.slice(1))), 3.6, 'arm');
+        path(smooth([[hand[0] + 8, hand[1] - 3], [hand[0] + 11.5, hand[1] + 3], [hand[0] + 10.5, hand[1] + 10]]), 2.4, 'mark');
+        path(smooth([[hand[0] + 14, hand[1] - 1], [hand[0] + 18, hand[1] + 6], [hand[0] + 16.5, hand[1] + 14]]), 2.4, 'mark');
+      } else line(sh, i < n - 1 ? joints[i] : [x + .15 * h, feet - .4 * h], 1.3);
+      delay += 0.1;
+      out.push('<circle class="face" cx="' + (hc[0] - r * .35).toFixed(1) + '" cy="' + (hc[1] - r * .15).toFixed(1) + '" r="1.6" style="animation-delay:' + delay.toFixed(2) + 's"/>');
+      out.push('<circle class="face" cx="' + (hc[0] + r * .4).toFixed(1) + '" cy="' + (hc[1] - r * .15).toFixed(1) + '" r="1.6" style="animation-delay:' + delay.toFixed(2) + 's"/>');
+      path(smooth([[hc[0] - r * .35, hc[1] + r * .35], [hc[0], hc[1] + r * .55], [hc[0] + r * .4, hc[1] + r * .3]]), 2.2, 'mouth');
+    }
+    for (i = 0; i < joints.length; i++) circle([joints[i][0] + 1, joints[i][1] + 2], 3.6, 3, 'grip');
+    var w = x0 * 2 + (n - 1) * d + (wave ? 34 : 0);
+    return '<svg viewBox="0 0 ' + w + ' ' + (feet + 6) + '" width="' + w + '" height="' + (feet + 6) + '" xmlns="http://www.w3.org/2000/svg">' + out.join('') + '</svg>';
+  }
+
+  // ---------- views ----------
+  function status(msg, bad) { var s = $('status'); s.textContent = msg || ''; s.className = 'status' + (bad ? ' bad' : ''); }
+  function busy(on, text) {
+    var b = $('go'), lab = $('goLab'); b.disabled = !!on;
+    lab.innerHTML = '';
+    if (on) { var sp = document.createElement('span'); sp.className = 'spin'; sp.setAttribute('aria-hidden', 'true'); lab.appendChild(sp); }
+    lab.appendChild(document.createTextNode(on ? (text || 'Pošiljam \u2026') : 'Pridem'));
+  }
+  function scrollTo(el) {
+    try { el.scrollIntoView({ block: 'start', behavior: calm() ? 'auto' : 'smooth' }); } catch (e) { try { el.scrollIntoView(); } catch (er) {} }
+  }
+  function show(v, focus) {
+    $('ask').hidden = v !== 'ask';
+    $('done').hidden = v !== 'done';
+    $('over').hidden = v !== 'over';
+    if (v === 'done') {
+      buildCalendar();
+      if (focus) { scrollTo($('done')); try { $('doneTitle').focus({ preventScroll: true }); } catch (e) {} }
+    }
+  }
+  function fillDone(rec, mode) {
+    // mode: 'new' | 'updated' | 'again' (reload) | 'calendar' (Safari/Chrome escape without a stored sign-up)
+    var cal = mode === 'calendar';
+    var fw = cal ? '' : firstWord(rec.name || '');
+    $('doneTitle').textContent = cal ? 'Odprtje v soboto, 19. 12.' : (fw ? 'Hvala, ' + fw + '!' : 'Hvala!');
+    $('doneBandSub').textContent = cal ? 'Od 17.00, Grad Tivoli. Ob 18.30 razkrijemo novo ime.' : (rec.count === '1' ? 'Si na seznamu. Ime izveš v soboto ob 18.30.' : 'Ste na seznamu. Ime izveste v soboto ob 18.30.');
+    $('crew').hidden = cal; $('doneLine').hidden = cal; $('doneSub').hidden = cal; $('edit').parentNode.hidden = cal; $('signup').hidden = !cal;
+    if (cal) return;
+    $('doneLine').textContent = (mode === 'updated' ? 'Prijavo smo posodobili: ' : mode === 'again' ? 'Prijava je že zabeležena: ' : 'Prijava je zabeležena: ') + people(rec.count) + '.';
+    var n = rec.count === '4+' ? 4 : (parseInt(rec.count, 10) || 1);
+    $('crew').innerHTML = stickMen(n, true);   // the last one in the row waves
+    $('crew').className = 'crew' + (mode === 'again' ? '' : ' draw');
+  }
+
+  // ---------- calendar ----------
+  function absUrl(p) { try { return new URL(p, location.href).href; } catch (e) { return p; } }
+  function googleUrl() {
+    return 'https://calendar.google.com/calendar/render?action=TEMPLATE' +
+      '&text=' + encodeURIComponent(EVENT.title) +
+      '&dates=' + EVENT.startUtc + '/' + EVENT.endUtc +
+      '&ctz=Europe%2FLjubljana' +
+      '&location=' + encodeURIComponent(EVENT.location) +
+      '&details=' + encodeURIComponent(EVENT.details);
+  }
+  // Android: hand a URL to Chrome from inside Instagram's WebView; falls back to the URL itself.
+  function chromeIntent(url) {
+    return 'intent://' + url.replace(/^https?:\/\//, '') + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(url) + ';end';
+  }
+  function linkBtn(href, text, id) {
+    var el = document.createElement('a');
+    el.href = href; el.className = 'btn'; el.textContent = text; el.id = id;
+    if (id === 'calGoogle') { el.target = '_blank'; el.rel = 'noopener noreferrer'; }
+    return el;
+  }
+  function pageUrl() { return location.origin + location.pathname + CAL_HASH; }
+  var calBuilt = false;
+  function buildCalendar() {
+    if (calBuilt) return; calBuilt = true;
+    var box = $('calBtns'), hint = $('calHint'), esc = $('escape');
+    var g = googleUrl();
+    // Instagram's iPhone browser can't open an .ics (tested 12.11.2026 on the birthday page) and is not signed in to Google:
+    // the reliable route is Safari/Chrome. The page address carries #koledar, so the browser opens straight on these buttons.
+    var iosApp = isIOS && isInApp, droidApp = isAndroid && isInApp;
+    if (iosApp || droidApp) { try { history.replaceState(null, '', location.pathname + location.search + CAL_HASH); } catch (e) {} }
+    var apple = linkBtn(absUrl(ICS_PATH), isAndroid ? 'Drug koledar (.ics)' : 'Apple koledar', 'calIcs');
+    var google = linkBtn(droidApp ? chromeIntent(g) : g, 'Google koledar', 'calGoogle');
+    if (isAndroid || iosApp) { google.classList.add('primary'); box.appendChild(google); box.appendChild(apple); }
+    else { apple.classList.add('primary'); box.appendChild(apple); box.appendChild(google); }
+    if (iosApp) {
+      apple.addEventListener('click', function (e) { e.preventDefault(); var c = esc.querySelector('button, input'); if (c) try { c.focus(); } catch (er) {} });
+      hint.textContent = 'V Instagramu se koledar ne odpre vedno. Tapni ⋯ zgoraj desno in izberi »Open in external browser«. Stran se odpre v Safariju, točno tukaj.';
+      hint.hidden = false;
+      var copy = document.createElement('button');
+      copy.type = 'button'; copy.textContent = 'Kopiraj povezavo za Safari';
+      copy.addEventListener('click', function () { copyLink(copy); });
+      esc.appendChild(copy); esc.hidden = false;
+    } else if (droidApp) {
+      hint.textContent = 'Ne dela? Tapni ⋮ zgoraj desno in izberi »Open in Chrome«.';
+      hint.hidden = false;
+    }
+  }
+  function copyLink(btn) {
+    var url = pageUrl();
+    var done = function (ok) {
+      if (ok) { btn.textContent = 'Kopirano. Prilepi v Safari.'; return; }
+      var inp = document.createElement('input');
+      inp.readOnly = true; inp.value = url; inp.setAttribute('aria-label', 'Povezava');
+      btn.parentNode.replaceChild(inp, btn);
+      try { inp.focus(); inp.select(); inp.setSelectionRange(0, url.length); } catch (e) {}
+    };
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(url).then(function () { done(true); }, function () { done(legacyCopy(url)); });
+        return;
+      }
+    } catch (e) {}
+    done(legacyCopy(url));
+  }
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.top = '-1000px';
+      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+      var ok = document.execCommand('copy'); document.body.removeChild(ta); return !!ok;
+    } catch (e) { return false; }
+  }
+
+  // ---------- API ----------
+  var api = typeof C.apiUrl === 'string' ? C.apiUrl.trim() : '';
+  var apiReady = /^https:\/\/script\.google(usercontent)?\.com\//.test(api) || /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?\//.test(api) || /^\/[^\/]/.test(api);
+  var NO_RETRY = { rate: 1, invalid: 1 };
+  function callOnce(body, timeoutMs) {
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, timeoutMs);
+    // text/plain keeps it a "simple" request: no CORS preflight, which Apps Script cannot answer.
+    return fetch(api, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body),
+      cache: 'no-store', redirect: 'follow', credentials: 'omit', signal: ctrl ? ctrl.signal : undefined })
+      .then(function (r) { return r.text(); })
+      .then(function (txt) {
+        clearTimeout(timer);
+        var j; try { j = JSON.parse(txt); } catch (e) { throw new Error('bad-json'); }
+        if (!j || typeof j !== 'object') throw new Error('bad-json');
+        if (j.ok === false && !NO_RETRY[j.error]) throw new Error(j.error || 'server');
+        return j;
+      }, function (e) { clearTimeout(timer); throw e; });
+  }
+  // Retries with backoff + jitter until a total deadline. Safe to repeat: the backend dedupes by phone and by submission id.
+  function call(body, perTryMs, deadlineMs, maxTries) {
+    var attempt = 0, t0 = Date.now();
+    return new Promise(function (resolve, reject) {
+      (function go() {
+        attempt++;
+        var left = deadlineMs - (Date.now() - t0);
+        callOnce(body, Math.max(1500, Math.min(perTryMs, left))).then(resolve, function (err) {
+          var wait = Math.min(6000, 1000 * Math.pow(2, attempt - 1)) + Math.floor(Math.random() * 800);
+          if (attempt >= maxTries || Date.now() - t0 + wait + 1500 > deadlineMs) return reject(err);
+          setTimeout(go, wait);
+        });
+      })();
+    });
+  }
+  function newSid() {
+    try { var a = new Uint32Array(2); crypto.getRandomValues(a); return a[0].toString(36) + a[1].toString(36); } catch (e) { return Date.now().toString(36) + Math.random().toString(36).slice(2); }
+  }
+
+  // ---------- submit ----------
+  var sending = false, editing = false;
+  $('form').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    if (sending) return;
+    status('');
+    var name = checkName(), phone = checkPhone(), count = checkCount();
+    if (!name || !phone || !count) {
+      var first = !name ? $('name') : !phone ? $('phone') : document.querySelector('input[name=count]');
+      try { first.focus(); } catch (e) {}
+      status('Popravi označena polja.', true);
+      return;
+    }
+    if (Date.now() >= CLOSE_AT) { show('over'); return; }
+    if (!apiReady) { status('Prijave še niso odprte. Poskusi malo pozneje.', true); return; }
+    var prev = sGet();
+    var rec = { name: name, phone: phone, count: count, src: srcVal() };
+    var body = { name: name, phone: phone, count: count, src: rec.src, website: $('website').value, sid: newSid(), v: 2 };
+    // Number fixed via "Popravi prijavo": the server moves the row, but only if the name is unchanged (a friend on the same phone gets a new row).
+    if (editing && prev && prev.phone && prev.phone !== phone) body.prev = prev.phone;
+    sending = true; busy(true);
+    var slow = setTimeout(function () { if (sending) busy(true, 'Še trenutek \u2026'); }, 6000);
+    call(body, 15000, 30000, 4).then(function (j) {
+      clearTimeout(slow); sending = false; busy(false);
+      if (j.ok === false && j.error === 'rate') { status('Trenutno se prijavlja veliko ljudi hkrati. Počakaj minuto in tapni »Pridem« še enkrat.', true); return; }
+      if (j.ok === false && j.error === 'invalid') {
+        if (j.field === 'name') setErr('name', MSG.nameBad);
+        else if (j.field === 'count') setErr('count', MSG.count);
+        else setErr('phone', MSG.phoneBad);
+        status('Popravi označena polja.', true);
+        return;
+      }
+      rec.at = Date.now();
+      editing = false;
+      sSet(rec);
+      fillDone(rec, j.updated ? 'updated' : 'new');
+      show('done', true);
+    }, function () {
+      clearTimeout(slow); sending = false; busy(false);
+      status('Prijava ni uspela. Preveri internet in tapni »Pridem« še enkrat.', true);
+    });
+  });
+
+  function openForm(r) {
+    r = r || {};
+    $('name').value = r.name || '';
+    $('phone').value = r.phone || '';
+    setErr('name', ''); setErr('phone', ''); setErr('count', '');
+    Array.prototype.forEach.call(document.querySelectorAll('input[name=count]'), function (x) { x.checked = x.value === r.count; });
+    countHint();
+    var srcs = String(r.src || '').split(', ');
+    Array.prototype.forEach.call(document.querySelectorAll('input[name=src]'), function (x) { x.checked = srcs.indexOf(x.value) >= 0; });
+    show('ask');
+    scrollTo($('ask'));
+    try { $('name').focus({ preventScroll: true }); } catch (e) {}
+  }
+  $('edit').addEventListener('click', function () {
+    editing = true;
+    openForm(sGet());
+    status('Popravi, kar želiš, in tapni »Pridem«. Prijava se posodobi.');
+  });
+  $('signup').addEventListener('click', function () { editing = false; openForm(null); status(''); });
+  $('another').addEventListener('click', function () { editing = false; openForm(null); status('Vpiši podatke za naslednjo osebo in tapni »Pridem«.'); });
+
+  try { $('waver').innerHTML = stickMen(1, true); } catch (e) {}
+
+  // jump links on the top screen: go to whatever is showing (form, thank-you or the after-party note)
+  Array.prototype.forEach.call(document.querySelectorAll('[data-jump]'), function (a) {
+    a.addEventListener('click', function (e) {
+      var t = !$('ask').hidden ? $('ask') : !$('done').hidden ? $('done') : $('over');
+      if (!t) return; e.preventDefault(); scrollTo(t);
+      if (t.id === 'ask') try { $('name').focus({ preventScroll: true }); } catch (er) {}
+    });
+  });
+
+  // ---------- start ----------
+  if (Date.now() >= CLOSE_AT) { sDel(); show('over'); }
+  else {
+    var saved = sGet();
+    if (saved && saved.name && saved.phone && saved.count) { fillDone(saved, 'again'); show('done'); }
+    else if (location.hash === CAL_HASH) { fillDone({}, 'calendar'); show('done'); }
+    // Opened from Instagram via "Open in external browser" / the copied link: land on the calendar buttons.
+    if (location.hash === CAL_HASH && !$('done').hidden) {
+      var jump = function () { try { $('done').scrollIntoView({ block: 'start' }); } catch (e) {} };   // band + sign-up + calendar fit one phone screen
+      jump(); window.addEventListener('load', jump);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(jump);
+    }
+  }
+})();
+</script>
+</body>
+</html>

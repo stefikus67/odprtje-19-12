@@ -1,0 +1,4 @@
+Inter Tight (Medium, SemiBold, Bold, ExtraBold), subset to Latin + Latin Extended-A, WOFF.
+Copyright 2022 The Inter Project Authors (https://github.com/rsms/inter-tight)
+Licensed under the SIL Open Font License, Version 1.1: https://openfontlicense.org
+Source: static TTFs from Google Fonts (v3.004).
