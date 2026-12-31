@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
 <meta name="format-detection" content="telephone=no">
 <meta name="theme-color" content="#0D0B0A">
-<title>Isti grad. Novo ime. Sobota, 19. 12., od 17.00</title>
-<meta name="description" content="Kavarna v gradu Tivoli se znova odpira. Sobota, 19. 12. 2026, od 17.00. Ob 18.30 novo ime, potem DJ. Vstop prost.">
+<title>Cafe Grad Tivoli · cenik in delovni čas</title>
+<meta name="description" content="Kavarna v gradu Tivoli, Pod turnom 3, Ljubljana. Cenik in delovni čas.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="sl_SI">
-<meta property="og:title" content="Isti grad. Novo ime.">
-<meta property="og:description" content="Sobota, 19. 12., od 17.00, Grad Tivoli. Ob 18.30 novo ime, potem DJ. Vstop prost.">
+<meta property="og:title" content="Cafe Grad Tivoli · Isti grad. Novo ime.">
+<meta property="og:description" content="Cenik in delovni čas. Grad Tivoli, Pod turnom 3, Ljubljana.">
 <!-- site-url: written by tools/set_site_url.py from siteUrl in config.js. Link previews need absolute URLs; every other path on the page is relative. -->
 <link rel="canonical" href="https://tivoli.kaval.group/">
 <meta property="og:url" content="https://tivoli.kaval.group/">
@@ -21,759 +21,259 @@
 <!-- /site-url -->
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Isti grad. Novo ime. Sobota, 19. 12., od 17.00, Grad Tivoli.">
+<meta property="og:image:alt" content="Isti grad. Novo ime. Cafe Grad Tivoli, cenik in delovni čas.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<script src="config.js"></script>
 <link rel="preload" href="assets/fonts/InterTight-ExtraBold.woff" as="font" type="font/woff" crossorigin>
 <style>
-/* base: mechanics only (no colours, no type). Each direction brings its own look below. */
-@font-face{font-family:'Archivo';font-style:normal;font-weight:500 900;font-stretch:62% 125%;font-display:swap;src:url(assets/fonts/archivo-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
-@font-face{font-family:'Archivo';font-style:normal;font-weight:500 900;font-stretch:62% 125%;font-display:swap;src:url(assets/fonts/archivo-ext.woff2) format('woff2');unicode-range:U+0100-017F}
-*{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{overflow-x:hidden;-webkit-font-smoothing:antialiased}
-[hidden]{display:none!important}
-a{color:inherit}
-.page{max-width:560px;margin:0 auto;position:relative}
-.pad{padding-left:max(var(--pad),env(safe-area-inset-left));padding-right:max(var(--pad),env(safe-area-inset-right))}
-.f{margin-top:24px;border:0;min-width:0}
-.lbl{display:block;margin-bottom:9px;padding:0}
-.inp{display:block;width:100%;font:inherit;height:58px;padding:0 14px;-webkit-appearance:none;appearance:none}
-.f:has(.err:not([hidden])) .hint{display:none}
-.pick input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
-.pick span{display:flex;align-items:center;justify-content:center;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
-.count{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.count .pick span{height:58px;font-variant-numeric:tabular-nums}
-.tags{display:flex;flex-wrap:wrap;gap:8px}
-.tags .pick span{height:48px;padding:0 16px}
-.hp{position:absolute!important;left:-10000px!important;top:auto;width:1px;height:1px;overflow:hidden}
-.go{position:relative;display:block;width:100%;border:0;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.go[disabled]{cursor:progress}
-.go .lab{display:inline-flex;align-items:center;gap:12px}
-.spin{width:20px;height:20px;border-radius:50%;border:3px solid currentColor;border-top-color:transparent;animation:sp .8s linear infinite}
-@keyframes sp{to{transform:rotate(360deg)}}
-.status:empty{display:none}
-.crewlive{height:0;transition:height .2s ease-out}
-.crewlive:not(:empty){height:92px;margin-top:14px}
-.crew svg,.crewlive svg,.waver svg{display:block;height:100%;width:auto;max-width:100%;overflow:visible}
-.crew path,.crewlive path,.waver path{fill:none;stroke-linecap:round;stroke-linejoin:round}
-.crew .face,.crewlive .face,.waver .face{stroke:none}
-.waver{position:absolute;right:max(14px,env(safe-area-inset-right));bottom:0;height:96px}
-.crew{margin:22px 0 0;height:150px}
-.btns{display:grid;gap:10px;margin-top:14px}
-.btn{display:flex;align-items:center;justify-content:center;min-height:58px;padding:10px 16px;text-decoration:none;text-align:center}
-.escape{margin-top:10px}
-.escape button,.escape input{width:100%;min-height:52px;font:inherit;padding:10px 12px}
-.signup{width:100%;margin-top:22px}
-.after{display:flex;flex-wrap:wrap;column-gap:26px}
-.linkbtn{display:inline-flex;align-items:center;min-height:48px;margin-top:18px;background:none;border:0;font:inherit;color:inherit;cursor:pointer;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
-.maplink{display:inline-flex;align-items:center;min-height:44px}
-.priv p+p{margin-top:8px}
-.ring{position:relative;padding:0 3px;white-space:nowrap}
-.ring svg{position:absolute;left:-11px;top:-8px;width:calc(100% + 22px);height:calc(100% + 16px);overflow:visible;pointer-events:none}
-.ring path{fill:none;stroke-linecap:round;vector-effect:non-scaling-stroke}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-@media (prefers-reduced-motion:no-preference){
-  .draw path{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .5s ease-out forwards}
-  @keyframes draw{to{stroke-dashoffset:0}}
-  .draw .face,.draw .tag{opacity:0;animation:fade .2s ease-out forwards}
-  @keyframes fade{to{opacity:1}}
-}
-@media (prefers-reduced-motion:reduce){.crewlive{transition:none}}
-/* A2 "Cenik v temi" (11.12.2026): direction A as a night remix of the cenik 10x19. Inter Tight like the cenik,
-   a vertical title band per section in its own cenik colour (brightened for black), dotted leaders, bold tabular times. */
+/* "Cenik v temi": night remix of the cenik 10x19. Inter Tight like the print, a vertical colour band per section, dotted leaders, bold tabular figures. */
 @font-face{font-family:'Inter Tight';font-weight:500;font-style:normal;font-display:swap;src:url(assets/fonts/InterTight-Medium.woff) format('woff')}
 @font-face{font-family:'Inter Tight';font-weight:600;font-style:normal;font-display:swap;src:url(assets/fonts/InterTight-SemiBold.woff) format('woff')}
 @font-face{font-family:'Inter Tight';font-weight:700;font-style:normal;font-display:swap;src:url(assets/fonts/InterTight-Bold.woff) format('woff')}
 @font-face{font-family:'Inter Tight';font-weight:800;font-style:normal;font-display:swap;src:url(assets/fonts/InterTight-ExtraBold.woff) format('woff')}
-:root{--bg:#0D0B0A;--ink:#F3EEE6;--mute:rgba(243,238,230,.74);--line:rgba(243,238,230,.16);--field:#1A1715;
-  --orange:#FF7A3D;--pink:#F25C9A;--violet:#9B7BFF;--yellow:#F5C542;--sky:#4FC3F7;--green:#4ED39A;--slate:#8E9AC4;
-  --vt:6px;--pad:18px;--c:var(--orange)}
-body{font-family:'Inter Tight',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;font-weight:500;font-size:17px;line-height:1.42;background:var(--bg);color:var(--ink)}
-@media (max-width:359px){:root{--pad:14px}}
-
-/* the cenik's vertical title band, one colour per section; the word follows you down long sections */
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0D0B0A;--ink:#F3EEE6;--mute:rgba(243,238,230,.7);--line:rgba(243,238,230,.16);
+  --orange:#FF7A3D;--pink:#F25C9A;--yellow:#F5C542;--green:#4ED39A;--slate:#8E9AC4;--vt:6px;--pad:18px;--c:var(--orange)}
+@media (max-width:359px){:root{--pad:13px}}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{font-family:'Inter Tight',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;font-weight:500;font-size:17px;line-height:1.42;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+ul{list-style:none}
+a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+h1,h2,h3{font-weight:800;letter-spacing:-.04em;line-height:.95}
 .sec{position:relative;padding-left:var(--vt)}
-.vt{position:absolute;left:0;top:0;bottom:0;width:var(--vt);background:var(--c)}
-.vt span{display:none!important;position:sticky;top:18px;display:block;margin:0 auto;width:1em;writing-mode:vertical-rl;transform:rotate(180deg);font:800 42px/1 'Inter Tight';letter-spacing:-.04em;color:var(--bg);white-space:nowrap}
-@media (max-width:359px){.vt span{font-size:36px}}
+.sec::before{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--vt);background:var(--c)}
+.pad{padding-left:max(var(--pad),env(safe-area-inset-left));padding-right:max(var(--pad),env(safe-area-inset-right))}
 .gt{font-weight:700;font-size:15px;letter-spacing:.03em;color:var(--c)}
-h1,.band h2,.priv h2,.cal h3{font-weight:800;letter-spacing:-.045em;line-height:.9}
+.en{font-size:.82em;font-weight:500;letter-spacing:0;color:var(--mute)}
+h2 .en{display:block;margin-top:5px;font-size:15px}
 
-/* 1. top: orange */
-.top{--c:var(--orange);background:radial-gradient(90% 55% at 100% 0,rgba(155,123,255,.20),transparent 70%),radial-gradient(80% 50% at 10% 100%,rgba(255,122,61,.16),transparent 70%)}
-.top .pad{padding-top:40px;padding-bottom:42px}
-h1{margin-top:16px;font-size:clamp(44px,14.6vw,82px)}
+/* first screen: name, then hours */
+.top{--c:var(--orange);background:radial-gradient(90% 75% at 100% 0,rgba(155,123,255,.20),transparent 70%),radial-gradient(80% 60% at 0 100%,rgba(255,122,61,.14),transparent 70%)}
+.top .pad{padding-top:26px;padding-bottom:24px}
+h1{margin-top:12px;font-size:clamp(42px,13.6vw,76px)}
 h1 span{display:block;color:var(--orange);text-shadow:0 0 30px rgba(255,122,61,.45)}
-.lede{margin-top:24px;font-size:19px;line-height:1.34;max-width:21em}
-.tease{margin-top:14px;padding:12px 14px;border:2px dashed rgba(255,122,61,.7);border-radius:12px;font-size:17px;line-height:1.35;max-width:21em}
-.tease b{color:var(--orange);font-weight:800}
-.jump{display:inline-flex;align-items:center;justify-content:center;gap:10px;margin-top:30px;height:60px;padding:0 26px;border-radius:14px;background:var(--orange);color:var(--bg);font-weight:800;font-size:26px;letter-spacing:-.02em;text-decoration:none;box-shadow:0 10px 34px rgba(255,122,61,.35)}
-.jump svg{width:20px;height:20px}
-.jump:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.name{margin-top:14px;font-weight:800;font-size:clamp(27px,8.4vw,40px);letter-spacing:-.03em;line-height:1}
+.jumps{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.jump{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:14px;background:var(--orange);color:var(--bg);font-weight:800;font-size:21px;letter-spacing:-.02em;text-decoration:none;box-shadow:0 10px 30px rgba(255,122,61,.32)}
+.jump.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px rgba(243,238,230,.45)}
 
-/* 2. programme: pink, rows like the cenik (dotted leader, bold tabular time) */
-.prog{--c:var(--pink);border-top:1px solid var(--line)}
-.prog .pad{padding-top:34px;padding-bottom:40px}
-.rows{list-style:none;margin-top:14px}
-.r{display:flex;align-items:baseline;gap:8px;padding:6px 0}
-.r b{font-weight:700;font-size:clamp(24px,7.6vw,32px);letter-spacing:-.025em;white-space:nowrap}
-.r .f{flex:1 1 12px;min-width:12px;border-bottom:3px dotted rgba(242,92,154,.55);transform:translateY(-6px)}
-.r .p{font-weight:800;font-size:clamp(24px,7.6vw,32px);letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
-.r .hot{color:var(--pink);text-shadow:0 0 22px rgba(242,92,154,.5)}
-.where{margin-top:28px;font-size:16px;line-height:1.42;color:var(--mute)}
-.where b{display:block;color:var(--ink);font-weight:800;font-size:22px;letter-spacing:-.02em;line-height:1.05;margin-bottom:6px}
-.maplink{margin-top:4px;font-weight:700;color:var(--pink);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
-.maplink:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.hours{--c:var(--pink);border-top:1px solid var(--line)}
+.hours .pad{padding-top:22px;padding-bottom:28px}
+.hours h2{font-size:30px;color:var(--pink)}
+.hours h2 .en{display:inline;margin-left:8px;font-size:14px}
+.hours h3{font-size:13px;letter-spacing:.08em;text-transform:uppercase;line-height:1.3}
+.hol{margin-top:14px;padding:10px 12px 6px;border-radius:12px;border:2px solid rgba(245,197,66,.75);background:rgba(245,197,66,.09)}
+.hol h3{color:var(--yellow)}
+.regular{margin-top:16px;color:var(--mute)}
+.r{display:flex;align-items:baseline;gap:8px;padding:4px 0}
+.r b{font-weight:700;white-space:nowrap}
+.f{flex:1 1 10px;min-width:10px;border-bottom:3px dotted color-mix(in srgb,var(--c) 55%,transparent);transform:translateY(-4px)}
+.hours .r b{font-size:clamp(17px,5.2vw,21px);letter-spacing:-.015em}
+.hours .r span{font-weight:800;font-size:clamp(19px,5.8vw,24px);letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hol .r{padding:3px 0}
+.hol .f{border-color:rgba(245,197,66,.5)}
+.small{margin-top:12px;font-size:14px;color:var(--mute)}
 
-/* 3. sign-up: violet */
-#ask{--c:var(--violet);border-top:1px solid var(--line);background:radial-gradient(80% 40% at 100% 0,rgba(155,123,255,.16),transparent 70%)}
-#done{--c:var(--green);border-top:1px solid var(--line);background:radial-gradient(80% 40% at 100% 0,rgba(78,211,154,.14),transparent 70%)}
-#over{--c:var(--yellow);border-top:1px solid var(--line)}
-.band{position:relative;padding-top:36px;padding-bottom:6px}
-.band h2{font-size:clamp(46px,14.6vw,80px);color:var(--c)}
-.band p{margin-top:12px;font-size:18px;max-width:17em}
-#ask .band h2{padding-right:58px}
-#done .band h2{font-size:clamp(40px,11.5vw,72px);overflow-wrap:anywhere}   /* breaker 11.12: long first names no longer widen the page */
-.note a,.priv a,.foot a{padding-block:13px}   /* breaker 11.12: taller tap area, same layout */
-#ask .band p{padding-right:64px}
-#over .band{padding-bottom:40px}
-.waver path,.crew path,.crewlive path{stroke:var(--ink)}
-.waver .face,.crew .face,.crewlive .face{fill:var(--ink)}
-.waver{right:max(10px,env(safe-area-inset-right));height:88px}
-form{padding-top:4px;padding-bottom:42px}
-.lbl{font-weight:700;font-size:17px}
-.opt{font-weight:500;color:var(--mute)}
-.inp{font-size:19px;font-weight:600;color:var(--ink);background:var(--field);border:2px solid rgba(243,238,230,.38);border-radius:12px}
-.inp:focus{outline:3px solid var(--c);outline-offset:1px;border-color:var(--c)}
-.inp[aria-invalid=true]{border-color:var(--pink);box-shadow:0 0 0 2px var(--pink)}
-.inp::placeholder{color:rgba(243,238,230,.42)}
-.hint{margin-top:8px;font-size:15px;color:var(--mute)}
-.err{display:inline-block;margin-top:9px;padding:4px 9px;border-radius:6px;background:var(--pink);color:var(--bg);font-size:15px;font-weight:700}
-.count .pick span{border:2px solid rgba(243,238,230,.5);border-radius:12px;color:var(--ink);font-weight:800;font-size:26px}
-.count[aria-invalid=true] .pick span{border-color:var(--pink)}
-.tags .pick span{border:2px solid rgba(243,238,230,.45);border-radius:999px;color:var(--ink);font-weight:600;font-size:16px}
-.pick input:checked+span{background:var(--c);border-color:var(--c);color:var(--bg)}
-.pick input:focus-visible+span{outline:3px solid var(--ink);outline-offset:3px}
-.note{margin-top:28px;font-size:15px;color:var(--mute)}
-.note a{font-weight:700;color:var(--ink)}
-.go{height:72px;margin-top:12px;border-radius:14px;background:var(--violet);color:var(--bg);font-weight:800;font-size:34px;letter-spacing:-.03em;line-height:1;box-shadow:0 12px 36px rgba(155,123,255,.38)}
-.go:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.go:active{transform:translateY(2px)}
-.status{margin-top:14px;font-size:16px;font-weight:600;line-height:1.4}
-.status.bad{padding:8px 12px;border-radius:8px;background:var(--pink);color:var(--bg)}
+/* price list */
+.cenik{border-top:1px solid var(--line)}
+.head{--c:var(--yellow)}
+.head .pad{padding-top:38px;padding-bottom:18px}
+.head h2{font-size:clamp(52px,16vw,96px);color:var(--yellow)}
+.head .small{margin-top:10px}
+.chips{position:sticky;top:0;z-index:5;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:10px max(var(--pad),env(safe-area-inset-left));background:rgba(13,11,10,.97);border-bottom:1px solid var(--line)}
+.chips::-webkit-scrollbar{display:none}
+.chips a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 15px;border-radius:999px;border:2px solid var(--c);font-weight:700;font-size:15px;text-decoration:none;white-space:nowrap}
+.chips a.up{--c:rgba(243,238,230,.45);color:var(--mute)}
+.cat{scroll-margin-top:66px;border-top:1px solid var(--line)}
+.cat:first-child{border-top:0}
+.cat .pad{padding-top:28px;padding-bottom:30px}
+.cat h3{font-size:clamp(34px,10vw,44px);color:var(--c)}
+.cat h3 .en{display:inline-block;margin-left:8px;font-size:15px;letter-spacing:0;vertical-align:baseline}
+.grp{break-inside:avoid-column}
+.cat h4{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:22px;padding-bottom:6px;border-bottom:1px solid var(--line);font-weight:700;font-size:15px;letter-spacing:.03em;color:var(--c)}
+.cat h4 .en{font-size:13.5px}
+.cat h4 .note{margin-left:auto;font-size:13.5px;color:var(--mute)}
+.it{padding-top:10px;break-inside:avoid}
+.ln{display:flex;align-items:baseline;gap:8px}
+.nm{flex:0 1 auto;min-width:0;overflow-wrap:break-word}
+.nm b{font-weight:700;font-size:17px;letter-spacing:-.01em}
+.nm .vol{font-size:13.5px;color:var(--mute);white-space:nowrap}
+.pr{font-weight:800;font-size:17px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.d{margin-top:1px;font-size:14.5px;line-height:1.38;color:var(--mute);max-width:34em}
+.d .en{display:block;font-size:13.5px;color:rgba(243,238,230,.55)}
+.vars li,.extras li{display:flex;align-items:baseline;gap:8px;padding-top:6px;font-size:15.5px}
+.vars li{padding-left:14px}
+.extras{margin-top:4px}
+.two{display:grid;grid-template-columns:46px 76px;column-gap:8px;text-align:right;white-space:nowrap}
+.two small{font-size:11.5px;font-weight:600;color:var(--mute);margin-right:4px}
+.cols{display:grid;grid-template-columns:46px 76px;justify-content:end;column-gap:8px;margin-top:10px;font-size:11.5px;line-height:1.25;font-weight:600;color:var(--mute);text-align:right}
+.wine .nm .vol{display:block}
+.ln .f,.vars .f,.extras .f{flex-basis:0;min-width:0}
+.more{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-weight:700;font-size:15px;color:var(--c);text-underline-offset:5px}
+.legal{--c:var(--yellow);border-top:1px solid var(--line)}
+.legal .pad{padding-top:22px;padding-bottom:30px}
+.age{display:flex;align-items:center;gap:12px;font-weight:700}
+.age i{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:3px solid var(--yellow);color:var(--yellow);font-style:normal;font-weight:800;font-size:16px}
+.legal p+p{margin-top:12px;font-size:14.5px;color:var(--mute)}
 
-/* 4. thank-you: green */
-#done > .pad{padding-bottom:42px}
-.done-line{margin-top:18px;font-weight:700;font-size:19px}
-.done-sub{margin-top:4px;color:var(--mute)}
-.cal{margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
-.cal h3{font-size:30px}
-.btn{border-radius:12px;background:var(--ink);color:var(--bg);font-weight:700;font-size:17px}
-.btn.primary{background:var(--green)}
-.btn:focus-visible,.linkbtn:focus-visible{outline:3px solid var(--green);outline-offset:3px}
-.escape button,.escape input{border-radius:12px;border:2px solid rgba(243,238,230,.5);background:transparent;color:var(--ink);font-weight:700;font-size:16px}
-.linkbtn{font-weight:700}
+/* where */
+.visit{--c:var(--green);border-top:1px solid var(--line);background:radial-gradient(80% 50% at 100% 0,rgba(78,211,154,.13),transparent 70%)}
+.visit .pad{padding-top:38px;padding-bottom:36px}
+.visit h2{font-size:clamp(40px,11.6vw,72px);color:var(--green)}
+.where{margin-top:20px;font-size:16px;color:var(--mute)}
+.where b{display:block;margin-bottom:6px;color:var(--ink);font-weight:800;font-size:22px;letter-spacing:-.02em;line-height:1.1}
+.maplink{display:inline-flex;align-items:center;min-height:44px;margin-top:4px;font-weight:700;color:var(--green);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.crew{margin-top:22px;height:150px}
+.crew svg{display:block;width:auto;height:100%;max-width:100%;margin:0 auto 0 0}
+.crew path{fill:none;stroke:var(--ink);stroke-linecap:round;stroke-linejoin:round}
+.crew .face{fill:var(--ink);stroke:none}
 
-/* 5. small print: slate */
 .fine{--c:var(--slate);border-top:1px solid var(--line)}
-.priv{padding-top:34px;font-size:14.5px;line-height:1.55;color:var(--mute);max-width:36em}
-.priv h2{font-size:30px;color:var(--ink);margin-bottom:10px}
-.priv a,.foot a{font-weight:700;color:var(--ink)}
-.foot{margin-top:24px;padding-bottom:30px;font-size:14.5px;color:rgba(243,238,230,.62)}
-/* 11.12 Stepan: desktop rebuilt. Full-bleed colour sections, content on a 1240 grid, cenik strip on the left edge */
-@media (min-width:1024px){
-  :root{--vt:14px;--pad:clamp(56px,6vw,96px)}
-  body{font-size:18px}
-  .page{max-width:none}
-  .sec>.pad,.sec>.band,.sec>form{box-sizing:border-box;width:100%;max-width:calc(1360px + 2*var(--pad));margin-left:auto;margin-right:auto}
+.fine .pad{padding-top:28px;padding-bottom:34px;font-size:14.5px;line-height:1.55;color:var(--mute)}
+.fine p{max-width:46em}
+.fine p+p{margin-top:10px}
+.fine a{display:inline-block;padding-block:10px;font-weight:700;color:var(--ink)}
 
-  /* hero: one screen, the headline is the poster */
-  .top{min-height:min(92vh,960px);display:flex;align-items:center;
-       background:radial-gradient(55% 70% at 100% 0,rgba(155,123,255,.22),transparent 70%),radial-gradient(45% 60% at 0 100%,rgba(255,122,61,.18),transparent 70%)}
-  .top .pad{display:grid;grid-template-columns:1.1fr 1fr auto;column-gap:56px;align-items:end;padding-top:72px;padding-bottom:80px}
-  .top .gt{grid-column:1/-1;font-size:20px}
-  .top h1{grid-column:1/-1;margin-top:24px;font-size:min(calc((100vw - 2*var(--pad) - var(--vt)) / 8.3),163px);line-height:.9;white-space:nowrap}
-  .top h1 span{display:inline;margin-left:.2em}
-  .top .lede{grid-column:1;margin-top:64px;font-size:clamp(22px,1.9vw,30px);line-height:1.28;max-width:19em}
-  .top .tease{grid-column:2;grid-row:3;margin-top:64px;justify-self:start;font-size:clamp(17px,1.35vw,21px);padding:16px 20px;max-width:24em}
-  .top .jump{grid-column:3;grid-row:3;margin-top:64px;justify-self:end;height:72px;padding:0 36px;font-size:30px}
-
-  /* programme: a timeline across the width */
-  .prog .pad{padding-top:88px;padding-bottom:96px}
-  .prog .gt{font-size:20px}
-  .rows{display:grid;grid-template-columns:repeat(4,1fr);column-gap:40px;margin-top:36px}
-  .r{flex-direction:column-reverse;align-items:flex-start;gap:14px;padding:0}
-  .r .f{flex:none;width:100%;transform:none}
-  .r .p{font-size:clamp(48px,4.6vw,72px);letter-spacing:-.035em;line-height:1}
-  .r b{font-size:26px;white-space:normal}
-  .where{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 24px;margin-top:64px;padding-top:28px;border-top:1px solid var(--line);font-size:18px}
-  .where b{display:inline;margin:0;font-size:26px}
-  .where br{display:none}
-
-  /* sign-up: heading row, then a two-column form */
-  .band{padding-top:88px;padding-bottom:12px}
-  .band h2{font-size:clamp(96px,9vw,150px)}
-  .band p{font-size:22px;max-width:none}
-  .waver{right:var(--pad);height:140px}
-  #ask form{display:grid;grid-template-columns:1fr 1fr;column-gap:48px;align-items:start;padding-top:16px;padding-bottom:96px}
-  #ask form>.f{margin-top:36px}
-  #ask form>.note,#ask form>.status{grid-column:1/-1}
-  #ask form>.go{grid-column:1;width:100%}
-  .inp{min-height:64px}
-
-  #done>.pad{padding-bottom:96px}
-  #done .btns{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
-  #done .signup,#done .cal,#done .after{max-width:760px}
-  #over .band{padding-bottom:96px}
-
-  /* small print: title left, text right */
-  .fine>.pad{padding-top:72px}
-  .priv{display:grid;grid-template-columns:1fr 2fr;column-gap:64px;max-width:none;padding-top:0;font-size:15.5px}
-  .priv h2{grid-column:1;grid-row:1/span 3;font-size:44px}
-  .priv p{grid-column:2;max-width:44em}
-  .foot{margin-top:56px;padding:24px 0 40px;border-top:1px solid var(--line)}
+@media (min-width:760px){
+  .cats{columns:2;column-gap:0}
+  .cat{break-inside:avoid;border-top:0}
+  .cat .pad{padding-top:22px;padding-right:32px}
+  .chips{position:static;flex-wrap:wrap;overflow:visible}
+  .cat{scroll-margin-top:12px}
 }
+@media (min-width:1024px){
+  :root{--vt:14px;--pad:clamp(40px,4.5vw,80px)}
+  body{font-size:18px}
+  .first{display:grid;grid-template-columns:1.2fr 1fr;align-items:stretch;min-height:min(78vh,760px)}
+  .top{display:flex;align-items:center}
+  .top .pad{width:100%;padding-top:56px;padding-bottom:56px}
+  .top .gt{font-size:19px}
+  h1{font-size:clamp(72px,8.2vw,132px);line-height:.9}
+  .name{margin-top:28px;font-size:52px}
+  .jumps{margin-top:34px}
+  .jump{min-height:60px;padding:0 34px;font-size:25px}
+  .hours{display:flex;align-items:center;border-top:0}
+  .hours .pad{width:100%;padding-top:44px;padding-bottom:44px}
+  .hours h2{font-size:44px}
+  .hours .r b{font-size:22px}
+  .hours .r span{font-size:27px}
+  .wrap,.chips{padding-left:max(var(--pad),calc((100% - 1360px)/2));padding-right:max(var(--pad),calc((100% - 1360px)/2))}
+  .head .pad,.legal .pad,.visit .pad,.fine .pad{max-width:1520px;margin:0 auto}
+  .head h2 .en{display:inline;margin-left:14px;font-size:22px}
+  .cats{padding:0 calc(var(--pad) / 2)}
+  .cat .pad{padding-left:30px;padding-right:24px}
+  .visit .pad{display:grid;grid-template-columns:1fr auto;column-gap:56px;align-items:end;padding-top:72px;padding-bottom:72px}
+  .visit h2{grid-column:1/-1}
+  .crew{height:170px}
+}
+@media (min-width:1200px){.cats{columns:3}}
 </style>
 </head>
 <body>
-<div class="page">
 <main>
-  <header class="top sec">
-    <div class="vt" aria-hidden="true"><span>Odprtje</span></div>
-    <div class="pad">
-      <p class="gt">Sobota 19. 12. · od 17.00 · Grad Tivoli</p>
-      <h1>Isti grad.<span>Novo ime.</span></h1>
-      <p class="lede">Kavarna v gradu Tivoli se vrača. Z novim imenom in DJ duom Pick'n'Roll do 23.00.</p>
-      <p class="tease"><b>Ime izdamo ob 18.30.</b> Pridi pravočasno, da ga ne izveš iz storyjev.</p>
-      <a class="jump" href="#ask" data-jump>Prijava<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v16M5 12l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-    </div>
-  </header>
+  <div class="first" id="vrh">
+    <header class="sec top">
+      <div class="pad">
+        <p class="gt">Grad Tivoli · Pod turnom 3</p>
+        <h1>Isti grad. <span>Novo ime.</span></h1>
+        <p class="name">Cafe Grad Tivoli</p>
+        <nav class="jumps" aria-label="Na tej strani"><a class="jump" href="#cenik">Cenik ↓</a><a class="jump ghost" href="#kje">Kje smo</a></nav>
+      </div>
+    </header>
 
-  <section class="prog sec" aria-label="Program">
-    <div class="vt" aria-hidden="true"><span>Program</span></div>
+    <section class="sec hours" id="ure" aria-labelledby="ureTitle">
+      <div class="pad">
+        <h2 id="ureTitle">Delovni čas <span class="en" lang="en">Opening hours</span></h2>
+        <!-- holiday rows remove themselves once their day has passed (script at the bottom) -->
+        <div class="hol" id="prazniki">
+          <h3>Med prazniki 2026/27</h3>
+          <ul>
+            <li class="r" data-day="2026-12-31"><b>čet, 31. 12.</b><i class="f" aria-hidden="true"></i><span>10.00–14.00</span></li>
+            <li class="r" data-day="2027-01-01"><b>pet, 1. 1.</b><i class="f" aria-hidden="true"></i><span>zaprto</span></li>
+            <li class="r" data-day="2027-01-02"><b>sob, 2. 1.</b><i class="f" aria-hidden="true"></i><span>10.00–18.00</span></li>
+            <li class="r" data-day="2027-01-03"><b>ned, 3. 1.</b><i class="f" aria-hidden="true"></i><span>10.00–18.00</span></li>
+          </ul>
+        </div>
+        <h3 class="regular">Redni delovni čas</h3>
+        <ul>
+          <li class="r"><b>Ponedeljek</b><i class="f" aria-hidden="true"></i><span>zaprto</span></li>
+          <li class="r"><b>Torek–četrtek</b><i class="f" aria-hidden="true"></i><span>10.00–18.00</span></li>
+          <li class="r"><b>Petek, sobota</b><i class="f" aria-hidden="true"></i><span>10.00–18.00</span></li>
+          <li class="r"><b>Nedelja</b><i class="f" aria-hidden="true"></i><span>10.00–18.00</span></li>
+        </ul>
+        <p class="small">Ob praznikih se delovni čas lahko spremeni.</p>
+      </div>
+    </section>
+  </div>
+
+  <section class="cenik" id="cenik" aria-labelledby="cenikTitle">
+    <div class="sec head">
+      <div class="pad">
+        <h2 id="cenikTitle">Cenik <span class="en" lang="en">Price list</span></h2>
+        <p class="small">Cene so v&nbsp;EUR z&nbsp;DDV. <span lang="en">Prices in EUR incl. VAT.</span></p>
+      </div>
+    </div>
+    <nav class="chips" aria-label="Kategorije cenika"><a class="up" href="#vrh">↑ Delovni čas</a><a href="#c-kava" style="--c:#E9906A">Kava</a><a href="#c-sladice" style="--c:#F28AB6">Sladice</a><a href="#c-prigrizki" style="--c:#B59CF5">Prigrizki</a><a href="#c-toplo" style="--c:#D9A287">Toplo</a><a href="#c-limonade" style="--c:#F5C542">Limonade</a><a href="#c-brezalkoholno" style="--c:#74C0EC">Brezalkoholno</a><a href="#c-pivo" style="--c:#77C795">Pivo in NORD</a><a href="#c-zgane" style="--c:#9DA9DA">Žgane pijače</a><a href="#c-vino" style="--c:#F27B8C">Vino</a><a href="#c-penine" style="--c:#E2BB78">Penine</a><a href="#c-spritzi" style="--c:#FF9650">Spritzi</a><a href="#c-koktajli" style="--c:#4FC6BC">Koktajli</a><a href="#c-mojito" style="--c:#7DDC9E">Hugo in mojito</a></nav>
+    <div class="cats">
+<article class="sec cat" id="c-kava" style="--c:#E9906A"><div class="pad"><h3>Kava <span class="en" lang="en">Coffee</span></h3><div class="grp"><h4>Klasika <span class="en" lang="en">Classics</span></h4><div class="it"><div class="ln"><span class="nm"><b>Espresso</b></span><i class="f" aria-hidden="true"></i><b class=pr>2,60</b></div></div><div class="it"><div class="ln"><span class="nm"><b>Podaljšana kava</b> <span class="en" lang="en">Long coffee</span></span><i class="f" aria-hidden="true"></i><b class=pr>2,70</b></div></div><div class="it"><div class="ln"><span class="nm"><b>Macchiato</b></span><i class="f" aria-hidden="true"></i><b class=pr>2,70</b></div></div><div class="it"><div class="ln"><span class="nm"><b>Kava z mlekom</b> <span class="en" lang="en">Coffee with milk</span></span><i class="f" aria-hidden="true"></i><b class=pr>2,90</b></div></div><div class="it"><div class="ln"><span class="nm"><b>Kava s smetano</b> <span class="en" lang="en">Coffee with cream</span></span><i class="f" aria-hidden="true"></i><b class=pr>3,10</b></div></div><div class="it"><div class="ln"><span class="nm"><b>Cappuccino</b></span><i class="f" aria-hidden="true"></i><b class=pr>3,20</b></div></div><div class="it"><div class="ln"><span class="nm"><b>Bela kava</b> <span class="en" lang="en">White coffee</span></span><i class="f" aria-hidden="true"></i><b class=pr>3,70</b></div></div><div class="it"><div class="ln"><span class="nm"><b>Bela kava s smetano</b> <span class="en" lang="en">White coffee with cream</span></span><i class="f" aria-hidden="true"></i><b class=pr>4,20</b></div></div><div class="it"><div class="ln"><span class="nm"><b>Latte macchiato</b></span><i class="f" aria-hidden="true"></i><b class=pr>3,90</b></div></div><div class="it"><div class="ln"><span class="nm"><b>Babyccino</b></span><i class="f" aria-hidden="true"></i><b class=pr>2,00</b></div></div></div><div class="grp"><h4>Dvojni shot <span class="en" lang="en">Double shot</span></h4><div class="it"><div class="ln"><span class="nm"><b>Dvojna kava</b> <span class="en" lang="en">Double espresso</span></span><i class="f" aria-hidden="true"></i><b class=pr>3,90</b></div></div><div class="it"><div class="ln"><span class="nm"><b>Americano</b></span><i class="f" aria-hidden="true"></i><b class=pr>4,20</b></div></div><div class="it"><div class="ln"><span class="nm"><b>Cortado</b></span><i class="f" aria-hidden="true"></i><b class=pr>4,20</b></div></div><div class="it"><div class="ln"><span class="nm"><b>Flat white</b></span><i class="f" aria-hidden="true"></i><b class=pr>4,50</b></div></div></div><div class="grp"><h4>Posebne kave <span class="en" lang="en">Signature coffees</span></h4><div class="it"><div class="ln"><span class="nm"><b>Affogato</b></span><i class="f" aria-hidden="true"></i><b class=pr>5,00</b></div><p class="d">espresso čez kepico vanilijevega sladoleda <span class="en" lang="en">espresso over vanilla ice cream</span></p></div><div class="it"><div class="ln"><span class="nm"><b>Affogato Disaronno</b></span><i class="f" aria-hidden="true"></i><b class=pr>6,50</b></div><p class="d">affogato z mandljevim likerjem Disaronno <span class="en" lang="en">affogato with Disaronno almond liqueur</span></p></div><div class="it"><div class="ln"><span class="nm"><b>Irska kava</b> <span class="en" lang="en">Irish coffee</span></span><i class="f" aria-hidden="true"></i><b class=pr>7,00</b></div><p class="d">kava, irski viski, sladkor, smetana <span class="en" lang="en">coffee, Irish whiskey, sugar, cream</span></p></div></div><a class="more" href="#c-toplo">Dodatki za kavo: Toplo ↓</a></div></article>
+<article class="sec cat" id="c-sladice" style="--c:#F28AB6"><div class="pad"><h3>Sladice <span class="en" lang="en">Desserts</span></h3><div class="grp"><h4>Slovenske klasike <span class="en" lang="en">Slovenian classics</span></h4><div class="it"><div class="ln"><span class="nm"><b>Kremna rezina</b> <span class="en" lang="en">Cream slice</span></span><i class="f" aria-hidden="true"></i><b class=pr>5,90</b></div><p class="d">vanilijeva krema in smetana med listnatim testom <span class="en" lang="en">vanilla custard and cream in puff pastry</span></p></div><div class="it"><div class="ln"><span class="nm"><b>Prekmurska gibanica</b> <span class="en" lang="en">Prekmurje layer cake</span></span><i class="f" aria-hidden="true"></i><b class=pr>7,50</b></div><p class="d">mak, skuta, orehi in jabolka <span class="en" lang="en">poppy seed, cottage cheese, walnuts and apples</span></p></div><div class="it"><div class="ln"><span class="nm"><b>Jabolčni zavitek</b> <span class="en" lang="en">Apple strudel</span></span><i class="f" aria-hidden="true"></i><b class=pr>5,90</b></div><p class="d">z jabolki in cimetom, tradicionalno s stepeno smetano <span class="en" lang="en">with apples and cinnamon, traditionally with whipped cream</span></p></div><div class="it"><div class="ln"><span class="nm"><b>Ježek</b> <span class="en" lang="en">Hedgehog</span></span><i class="f" aria-hidden="true"></i><b class=pr>3,90</b></div><p class="d">čokoladna kroglica iz piškotov s kokosom <span class="en" lang="en">chocolate biscuit ball with coconut</span></p></div></div><div class="grp"><h4>Sladice <span class="en" lang="en">Desserts</span></h4><div class="it"><div class="ln"><span class="nm"><b>Kos torte</b> <span class="en" lang="en">Slice of cake</span></span><i class="f" aria-hidden="true"></i><b class=pr>6,50</b></div><p class="d">vprašajte za današnjo izbiro <span class="en" lang="en">ask for today&#x27;s choice</span></p></div><div class="it"><div class="ln"><span class="nm"><b>Makroni</b> <span class="en" lang="en">Macarons</span> <span class="vol">3 kosi</span></span><i class="f" aria-hidden="true"></i><b class=pr>3,00</b></div><p class="d">francoski mandljevi piškoti <span class="en" lang="en">French almond cookies</span></p></div><div class="it"><div class="ln"><span class="nm"><b>Cake pop</b></span><i class="f" aria-hidden="true"></i><b class=pr>3,50</b></div><p class="d">mala torta na palčki <span class="en" lang="en">little cake on a stick</span></p></div><div class="it"><div class="ln"><span class="nm"><b>Kepica sladoleda</b> <span class="en" lang="en">Ice cream scoop</span></span><i class="f" aria-hidden="true"></i><b class=pr>3,00</b></div></div><div class="it"><div class="ln"><span class="nm"><b>Kepica pol/pol</b> <span class="en" lang="en">Half-and-half scoop</span></span><i class="f" aria-hidden="true"></i><b class=pr>3,40</b></div></div></div></div></article>
+<article class="sec cat" id="c-prigrizki" style="--c:#B59CF5"><div class="pad"><h3>Prigrizki <span class="en" lang="en">Snacks</span></h3><div class="grp"><h4>Prigrizki <span class="en" lang="en">Snacks</span></h4><div class="it"><div class="ln"><span class="nm"><b>Rogljiček</b> <span class="en" lang="en">Croissant</span></span><i class="f" aria-hidden="true"></i><b class=pr>2,60</b></div><p class="d">navaden, marmelada, čokolada, pistacija <span class="en" lang="en">plain, jam, chocolate, pistachio</span></p></div><div class="it"><div class="ln"><span class="nm"><b>Kruhki</b></span></div><p class="d">s tatarsko omako <span class="en" lang="en">bread bites with tartar sauce</span></p><ul class="vars"><li><span class="nm"><span class="x">2 kosa</span> <span class="en" lang="en">2 pieces</span></span><i class="f" aria-hidden="true"></i><b class="pr">5,90</b></li><li><span class="nm"><span class="x">4 kosi</span> <span class="en" lang="en">4 pieces</span></span><i class="f" aria-hidden="true"></i><b class="pr">9,90</b></li></ul></div><div class="it"><div class="ln"><span class="nm"><b>Toast</b></span></div><p class="d">klasičen, s sirom ali s pestom <span class="en" lang="en">classic, cheese or pesto</span></p><ul class="vars"><li><span class="nm"><span class="x">brez omake</span> <span class="en" lang="en">no sauce</span></span><i class="f" aria-hidden="true"></i><b class="pr">5,10</b></li><li><span class="nm"><span class="x">z omako</span> <span class="en" lang="en">with sauce</span></span><i class="f" aria-hidden="true"></i><b class="pr">5,50</b></li></ul></div><div class="it"><div class="ln"><span class="nm"><b>Narezek</b> <span class="en" lang="en">Charcuterie board</span></span><i class="f" aria-hidden="true"></i><b class=pr>13,50</b></div><p class="d">pršut, tolminc in olive <span class="en" lang="en">prosciutto, Tolminc cheese and olives</span></p></div></div></div></article>
+<article class="sec cat" id="c-toplo" style="--c:#D9A287"><div class="pad"><h3>Toplo <span class="en" lang="en">Hot drinks</span></h3><div class="grp"><h4>Čaj, kakav, matcha <span class="en" lang="en">Tea, cocoa, matcha</span></h4><div class="it"><div class="ln"><span class="nm"><b>Čaj Althaus v čajniku</b> <span class="en" lang="en">Althaus tea, teapot</span></span><i class="f" aria-hidden="true"></i><b class=pr>3,90</b></div></div><div class="it"><div class="ln"><span class="nm"><b>Domači čaj v čajniku</b> <span class="en" lang="en">Homemade tea</span> <span class="vol">0,5 l</span></span><i class="f" aria-hidden="true"></i><b class=pr>5,60</b></div></div><div class="it"><div class="ln"><span class="nm"><b>Kakav</b> <span class="en" lang="en">Cocoa</span></span><i class="f" aria-hidden="true"></i><b class=pr>3,90</b></div></div><div class="it"><div class="ln"><span class="nm"><b>Vroča čokolada</b> <span class="en" lang="en">Hot chocolate</span></span><i class="f" aria-hidden="true"></i><b class=pr>4,90</b></div></div><div class="it"><div class="ln"><span class="nm"><b>Chai latte</b></span><i class="f" aria-hidden="true"></i><b class=pr>5,00</b></div></div><div class="it"><div class="ln"><span class="nm"><b>Matcha latte</b> <span class="vol">by Munchies</span></span><i class="f" aria-hidden="true"></i><b class=pr>4,90</b></div></div></div><div class="grp"><h4>Z alkoholom <span class="en" lang="en">With alcohol</span></h4><div class="it"><div class="ln"><span class="nm"><b>Kuhano vino</b> <span class="en" lang="en">Mulled wine</span> <span class="vol">0,2 l</span></span><i class="f" aria-hidden="true"></i><b class=pr>4,50</b></div><p class="d">rdeče ali belo <span class="en" lang="en">red or white</span></p></div><div class="it"><div class="ln"><span class="nm"><b>Vroči gin</b> <span class="en" lang="en">Hot gin</span> <span class="vol">0,2 l</span></span><i class="f" aria-hidden="true"></i><b class=pr>6,50</b></div><p class="d">topel gin z jabolkom in zimskimi začimbami <span class="en" lang="en">warm gin with apple and winter spices</span></p></div><div class="it"><div class="ln"><span class="nm"><b>Vroči gin z okusom</b> <span class="vol">0,2 l</span></span><i class="f" aria-hidden="true"></i><b class=pr>6,90</b></div><p class="d">pink, pomaranča ali sivka <span class="en" lang="en">pink, orange or lavender</span></p></div><div class="it"><div class="ln"><span class="nm"><b>Vroči Aperol</b> <span class="en" lang="en">Hot Aperol</span> <span class="vol">0,2 l</span></span><i class="f" aria-hidden="true"></i><b class=pr>7,90</b></div><p class="d">Aperol, belo vino in pomaranča, segret <span class="en" lang="en">Aperol, white wine and orange, served hot</span></p></div><div class="it"><div class="ln"><span class="nm"><b>Dragonball</b> <span class="vol">0,25 l</span></span><i class="f" aria-hidden="true"></i><b class=pr>7,50</b></div><p class="d">cimetov ogenj (Fireball) ali sladek med (Jack Daniel&#x27;s Honey) <span class="en" lang="en">cinnamon fire or sweet honey</span></p></div></div><div class="grp"><h4>Dodatki <span class="en" lang="en">Extras</span></h4><ul class="extras"><li><span class="nm">+ <span class="x">mleko</span> <span class="en" lang="en">milk</span></span><i class="f" aria-hidden="true"></i><b class="pr">0,30</b></li><li><span class="nm">+ <span class="x">smetana</span> <span class="en" lang="en">cream</span></span><i class="f" aria-hidden="true"></i><b class="pr">0,50</b></li><li><span class="nm">+ <span class="x">led</span> <span class="en" lang="en">ice</span></span><i class="f" aria-hidden="true"></i><b class="pr">0,20</b></li><li><span class="nm">+ <span class="x">rastlinsko mleko Alpro ali Oatly</span> <span class="en" lang="en">plant milk, Alpro or Oatly</span></span><i class="f" aria-hidden="true"></i><b class="pr">0,60</b></li><li><span class="nm">+ <span class="x">ječmenova</span> <span class="en" lang="en">barley</span></span><i class="f" aria-hidden="true"></i><b class="pr">0,40</b></li><li><span class="nm">+ <span class="x">espresso</span></span><i class="f" aria-hidden="true"></i><b class="pr">1,30</b></li><li><span class="nm">+ <span class="x">sirup</span> <span class="en" lang="en">syrup</span></span><i class="f" aria-hidden="true"></i><b class="pr">0,50</b></li><li><span class="nm">+ <span class="x">med</span> <span class="en" lang="en">honey</span></span><i class="f" aria-hidden="true"></i><b class="pr">0,50</b></li><li><span class="nm">+ <span class="x">premium pire</span> <span class="en" lang="en">premium purée</span></span><i class="f" aria-hidden="true"></i><b class="pr">1,00</b></li><li><span class="nm">+ <span class="x">limona</span> <span class="en" lang="en">lemon</span></span><i class="f" aria-hidden="true"></i><b class="pr">0,30</b></li><li><span class="nm">+ <span class="x">rum ali Baileys, 3 cl</span> <span class="en" lang="en">rum or Baileys</span></span><i class="f" aria-hidden="true"></i><b class="pr">3,00</b></li><li><span class="nm">+ <span class="x">lonček za s seboj</span> <span class="en" lang="en">take-away cup</span></span><i class="f" aria-hidden="true"></i><b class="pr">0,30</b></li></ul></div></div></article>
+<article class="sec cat" id="c-limonade" style="--c:#F5C542"><div class="pad"><h3>Limonade <span class="en" lang="en">Lemonades</span></h3><div class="grp"><h4>Limonade <span class="en" lang="en">Lemonades</span></h4><div class="it"><div class="ln"><span class="nm"><b>Domača limonada</b> <span class="en" lang="en">Homemade lemonade</span> <span class="vol">0,5 l</span></span><i class="f" aria-hidden="true"></i><b class=pr>5,00</b></div></div><div class="it"><div class="ln"><span class="nm"><b>Domača limonada z okusom</b> <span class="en" lang="en">Flavoured homemade lemonade</span> <span class="vol">0,5 l</span></span><i class="f" aria-hidden="true"></i><b class=pr>5,50</b></div></div><div class="it"><div class="ln"><span class="nm"><b>Vroča limonada</b> <span class="en" lang="en">Hot lemonade</span> <span class="vol">0,4 l</span></span><i class="f" aria-hidden="true"></i><b class=pr>4,90</b></div></div><div class="it"><div class="ln"><span class="nm"><b>Vroča limonada z okusom</b> <span class="en" lang="en">Flavoured hot lemonade</span> <span class="vol">0,4 l</span></span><i class="f" aria-hidden="true"></i><b class=pr>5,50</b></div></div><ul class="extras"><li><span class="nm">+ <span class="x">premium pire</span> <span class="en" lang="en">premium purée</span></span><i class="f" aria-hidden="true"></i><b class="pr">1,00</b></li><li><span class="nm">+ <span class="x">med</span> <span class="en" lang="en">honey</span></span><i class="f" aria-hidden="true"></i><b class="pr">0,50</b></li></ul></div><div class="grp"><h4>Sokovi <span class="en" lang="en">Juices</span></h4><div class="it"><div class="ln"><span class="nm"><b>Sveže stisnjen pomarančni sok</b> <span class="en" lang="en">Fresh orange juice</span></span></div><ul class="vars"><li><span class="nm"><span class="x">0,1 l</span></span><i class="f" aria-hidden="true"></i><b class="pr">2,40</b></li><li><span class="nm"><span class="x">0,2 l</span></span><i class="f" aria-hidden="true"></i><b class="pr">4,20</b></li><li><span class="nm"><span class="x">0,3 l</span></span><i class="f" aria-hidden="true"></i><b class="pr">5,40</b></li></ul></div><div class="it"><div class="ln"><span class="nm"><b>Naravni sokovi</b> <span class="en" lang="en">Natural juices</span> <span class="vol">0,2 l</span></span><i class="f" aria-hidden="true"></i><b class=pr>3,50</b></div><p class="d">jabolko, ananas, borovnica, breskev in drugo <span class="en" lang="en">apple, pineapple, blueberry, peach and more</span></p></div></div></div></article>
+<article class="sec cat" id="c-brezalkoholno" style="--c:#74C0EC"><div class="pad"><h3>Brezalkoholno <span class="en" lang="en">Soft drinks</span></h3><div class="grp"><div class="it"><div class="ln"><span class="nm"><b>Coca-Cola</b> <span class="vol">0,25 l</span></span><i class="f" aria-hidden="true"></i><b class=pr>3,80</b></div></div><div class="it"><div class="ln"><span class="nm"><b>Coca-Cola Zero</b> <span class="vol">0,25 l</span></span><i class="f" aria-hidden="true"></i><b class=pr>3,80</b></div></div><div class="it"><div class="ln"><span class="nm"><b>Fanta</b> <span class="vol">0,25 l</span></span><i class="f" aria-hidden="true"></i><b class=pr>3,80</b></div></div><div class="it"><div class="ln"><span class="nm"><b>Sprite</b> <span class="vol">0,25 l</span></span><i class="f" aria-hidden="true"></i><b class=pr>3,80</b></div></div><div class="it"><div class="ln"><span class="nm"><b>Cockta</b> <span class="vol">0,275 l</span></span><i class="f" aria-hidden="true"></i><b class=pr>3,80</b></div></div><div class="it"><div class="ln"><span class="nm"><b>Schweppes</b> <span class="vol">0,25 l</span></span><i class="f" aria-hidden="true"></i><b class=pr>3,80</b></div><p class="d">Tonic Water ali Bitter Lemon</p></div><div class="it"><div class="ln"><span class="nm"><b>Three Cents</b> <span class="vol">0,2 l</span></span><i class="f" aria-hidden="true"></i><b class=pr>4,50</b></div><p class="d">Ginger Beer ali Pink Grapefruit Soda</p></div><div class="it"><div class="ln"><span class="nm"><b>Red Bull</b> <span class="vol">0,25 l</span></span><i class="f" aria-hidden="true"></i><b class=pr>4,50</b></div></div><div class="it"><div class="ln"><span class="nm"><b>Ledeni čaj</b> <span class="en" lang="en">Iced tea</span> <span class="vol">0,25 l</span></span><i class="f" aria-hidden="true"></i><b class=pr>3,50</b></div></div><div class="it"><div class="ln"><span class="nm"><b>Oraketa</b> <span class="vol">0,5 l</span></span><i class="f" aria-hidden="true"></i><b class=pr>3,20</b></div><p class="d">negazirana vitaminska pijača <span class="en" lang="en">still vitamin drink</span></p></div><div class="it"><div class="ln"><span class="nm"><b>Radenska</b> <span class="vol">0,25 l</span></span><i class="f" aria-hidden="true"></i><b class=pr>3,10</b></div></div><div class="it"><div class="ln"><span class="nm"><b>Römerquelle</b> <span class="vol">0,33 l</span></span><i class="f" aria-hidden="true"></i><b class=pr>3,10</b></div></div><div class="it"><div class="ln"><span class="nm"><b>Römerquelle z okusom</b> <span class="en" lang="en">flavoured</span> <span class="vol">0,33 l</span></span><i class="f" aria-hidden="true"></i><b class=pr>3,10</b></div></div><div class="it"><div class="ln"><span class="nm"><b>Römerquelle</b> <span class="vol">0,75 l</span></span><i class="f" aria-hidden="true"></i><b class=pr>4,90</b></div></div></div></div></article>
+<article class="sec cat" id="c-pivo" style="--c:#77C795"><div class="pad"><h3>Pivo in NORD <span class="en" lang="en">Beer and NORD</span></h3><div class="grp"><h4>Klasika <span class="en" lang="en">Lagers</span></h4><div class="it"><div class="ln"><span class="nm"><b>Union točeno</b> <span class="en" lang="en">draught</span> <span class="vol">0,3 l</span></span><i class="f" aria-hidden="true"></i><b class=pr>3,70</b></div></div><div class="it"><div class="ln"><span class="nm"><b>Union točeno</b> <span class="en" lang="en">draught</span> <span class="vol">0,5 l</span></span><i class="f" aria-hidden="true"></i><b class=pr>4,30</b></div></div><div class="it"><div class="ln"><span class="nm"><b>Laško Zlatorog</b> <span class="vol">0,5 l</span></span><i class="f" aria-hidden="true"></i><b class=pr>4,30</b></div></div><div class="it"><div class="ln"><span class="nm"><b>Heineken</b> <span class="vol">0,33 l</span></span><i class="f" aria-hidden="true"></i><b class=pr>4,50</b></div></div><div class="it"><div class="ln"><span class="nm"><b>Heineken 0,0</b> <span class="vol">0,33 l</span></span><i class="f" aria-hidden="true"></i><b class=pr>4,20</b></div></div><div class="it"><div class="ln"><span class="nm"><b>Corona</b> <span class="vol">0,33 l</span></span><i class="f" aria-hidden="true"></i><b class=pr>5,40</b></div></div></div><div class="grp"><h4>Craft <span class="en" lang="en">Craft beer</span></h4><div class="it"><div class="ln"><span class="nm"><b>Union IPA točeno</b> <span class="en" lang="en">draught</span> <span class="vol">0,3 l</span></span><i class="f" aria-hidden="true"></i><b class=pr>4,30</b></div></div><div class="it"><div class="ln"><span class="nm"><b>Union IPA točeno</b> <span class="en" lang="en">draught</span> <span class="vol">0,5 l</span></span><i class="f" aria-hidden="true"></i><b class=pr>5,50</b></div></div><div class="it"><div class="ln"><span class="nm"><b>General Maister lager</b> <span class="vol">0,5 l</span></span><i class="f" aria-hidden="true"></i><b class=pr>6,90</b></div></div><div class="it"><div class="ln"><span class="nm"><b>General Maister IPA</b> <span class="vol">0,5 l</span></span><i class="f" aria-hidden="true"></i><b class=pr>6,90</b></div></div><div class="it"><div class="ln"><span class="nm"><b>Maister Noordung temno</b> <span class="en" lang="en">dark</span> <span class="vol">0,33 l</span></span><i class="f" aria-hidden="true"></i><b class=pr>5,50</b></div></div></div><div class="grp"><h4>Radlerji <span class="en" lang="en">Radlers</span></h4><div class="it"><div class="ln"><span class="nm"><b>Union Radler grenivka</b> <span class="en" lang="en">grapefruit</span> <span class="vol">0,5 l</span></span><i class="f" aria-hidden="true"></i><b class=pr>4,30</b></div></div><div class="it"><div class="ln"><span class="nm"><b>Union Radler Isotonic 0,0</b> <span class="en" lang="en">alcohol-free</span> <span class="vol">0,5 l</span></span><i class="f" aria-hidden="true"></i><b class=pr>4,30</b></div></div></div><div class="grp"><h4>NORD</h4><div class="it"><div class="ln"><span class="nm"><b>NORD Hard Seltzer</b> <span class="vol">0,33 l</span></span><i class="f" aria-hidden="true"></i><b class=pr>4,90</b></div><p class="d">slovenski hard seltzer iz Tolmina <span class="en" lang="en">Slovenian hard seltzer from Tolmin</span></p></div><div class="it"><div class="ln"><span class="nm"><b>Nula by Nord</b> <span class="en" lang="en">alcohol-free</span> <span class="vol">0,33 l</span></span><i class="f" aria-hidden="true"></i><b class=pr>3,80</b></div><p class="d">funkcionalna voda z elektroliti <span class="en" lang="en">functional water with electrolytes</span></p></div></div></div></article>
+<article class="sec cat" id="c-zgane" style="--c:#9DA9DA"><div class="pad"><h3>Žgane pijače <span class="en" lang="en">Spirits</span></h3><div class="grp"><h4>Žgane pijače <span class="en" lang="en">Spirits</span><span class="note">0,03 l</span></h4><div class="it"><div class="ln"><span class="nm"><b>Finlandia</b> <span class="en" lang="en">vodka</span></span><i class="f" aria-hidden="true"></i><b class=pr>4,20</b></div></div><div class="it"><div class="ln"><span class="nm"><b>Bombay Sapphire</b> <span class="en" lang="en">gin</span></span><i class="f" aria-hidden="true"></i><b class=pr>4,50</b></div></div><div class="it"><div class="ln"><span class="nm"><b>Hendrick&#x27;s</b></span><i class="f" aria-hidden="true"></i><b class=pr>6,80</b></div></div><div class="it"><div class="ln"><span class="nm"><b>Bacardi Carta Blanca</b> <span class="en" lang="en">rum</span></span><i class="f" aria-hidden="true"></i><b class=pr>4,00</b></div></div><div class="it"><div class="ln"><span class="nm"><b>Jameson</b></span><i class="f" aria-hidden="true"></i><b class=pr>4,50</b></div></div><div class="it"><div class="ln"><span class="nm"><b>Jack Daniel&#x27;s Old No. 7</b></span><i class="f" aria-hidden="true"></i><b class=pr>4,50</b></div></div><div class="it"><div class="ln"><span class="nm"><b>Jack Daniel&#x27;s</b> <span class="en" lang="en">Tennessee Honey</span></span><i class="f" aria-hidden="true"></i><b class=pr>4,50</b></div></div><div class="it"><div class="ln"><span class="nm"><b>Woodford Reserve</b> <span class="en" lang="en">bourbon</span></span><i class="f" aria-hidden="true"></i><b class=pr>6,50</b></div></div><div class="it"><div class="ln"><span class="nm"><b>Chivas Regal 12</b></span><i class="f" aria-hidden="true"></i><b class=pr>5,50</b></div></div><div class="it"><div class="ln"><span class="nm"><b>Patrón Silver</b> <span class="en" lang="en">tequila</span></span><i class="f" aria-hidden="true"></i><b class=pr>6,80</b></div></div><div class="it"><div class="ln"><span class="nm"><b>Stock 84</b> <span class="en" lang="en">brandy</span></span><i class="f" aria-hidden="true"></i><b class=pr>4,00</b></div></div><div class="it"><div class="ln"><span class="nm"><b>Zlatna viljamovka</b> <span class="en" lang="en">pear brandy</span></span><i class="f" aria-hidden="true"></i><b class=pr>4,90</b></div></div><div class="it"><div class="ln"><span class="nm"><b>Zlatna šljiva</b> <span class="en" lang="en">plum brandy</span></span><i class="f" aria-hidden="true"></i><b class=pr>4,90</b></div></div><div class="it"><div class="ln"><span class="nm"><b>Sadjevec</b> <span class="en" lang="en">fruit brandy</span></span><i class="f" aria-hidden="true"></i><b class=pr>4,00</b></div></div><div class="it"><div class="ln"><span class="nm"><b>Borovničevec</b> <span class="en" lang="en">blueberry liqueur</span></span><i class="f" aria-hidden="true"></i><b class=pr>4,00</b></div></div><div class="it"><div class="ln"><span class="nm"><b>Pelinkovec Ultimus</b> <span class="en" lang="en">premium wormwood liqueur</span></span><i class="f" aria-hidden="true"></i><b class=pr>4,80</b></div></div><div class="it"><div class="ln"><span class="nm"><b>Jägermeister</b></span><i class="f" aria-hidden="true"></i><b class=pr>4,00</b></div></div><div class="it"><div class="ln"><span class="nm"><b>Cynar</b></span><i class="f" aria-hidden="true"></i><b class=pr>3,50</b></div></div><div class="it"><div class="ln"><span class="nm"><b>Baileys</b></span><i class="f" aria-hidden="true"></i><b class=pr>4,50</b></div></div><div class="it"><div class="ln"><span class="nm"><b>Limoncello</b></span><i class="f" aria-hidden="true"></i><b class=pr>4,00</b></div></div><div class="it"><div class="ln"><span class="nm"><b>Fireball</b></span><i class="f" aria-hidden="true"></i><b class=pr>4,00</b></div></div></div></div></article>
+<article class="sec cat" id="c-vino" style="--c:#F27B8C"><div class="pad"><h3>Vino <span class="en" lang="en">Wine</span></h3><div class="grp"><h4>Belo suho <span class="en" lang="en">Dry white</span></h4><p class="cols"><span>kozarec<br>0,1 l</span><span>steklenica<br>0,75 l</span></p><div class="it wine"><div class="ln"><span class="nm"><b>Sivi pinot</b> <span class="vol">Jeruzalem Ormož</span></span><i class="f" aria-hidden="true"></i><span class=two><b class="pr">4,20</b><b class="pr">27,00</b></span></div><p class="d">svež, gladek, hruška <span class="en" lang="en">fresh, smooth, pear</span></p></div><div class="it wine"><div class="ln"><span class="nm"><b>Malvazija Gourmet</b> <span class="vol">Vinakoper</span></span><i class="f" aria-hidden="true"></i><span class=two><b class="pr">4,50</b><b class="pr">30,00</b></span></div><p class="d">suha, sveža, mandelj <span class="en" lang="en">dry, fresh, almond</span></p></div><div class="it wine"><div class="ln"><span class="nm"><b>Chardonnay</b> <span class="vol">Klet Brda</span></span><i class="f" aria-hidden="true"></i><span class=two><b class="pr">4,50</b><b class="pr"><small>1 l</small>30,00</b></span></div><p class="d">gladek: jabolko, breskev <span class="en" lang="en">smooth: apple, peach</span></p></div><div class="it wine"><div class="ln"><span class="nm"><b>Rebula Journey</b> <span class="vol">Medot</span></span><i class="f" aria-hidden="true"></i><span class=two><b class="pr">5,00</b><b class="pr">34,00</b></span></div><p class="d">polna: grenivka, melona <span class="en" lang="en">full: grapefruit, melon</span></p></div><div class="it wine"><div class="ln"><span class="nm"><b>Sauvignon</b> <span class="vol">Verus</span></span><i class="f" aria-hidden="true"></i><span class=two><b class="pr">5,50</b><b class="pr">36,00</b></span></div><p class="d">živahen: grenivka, bezeg <span class="en" lang="en">lively: grapefruit, elderflower</span></p></div></div><div class="grp"><h4>Belo polsladko <span class="en" lang="en">Semi-sweet white</span></h4><div class="it wine"><div class="ln"><span class="nm"><b>Rumeni muškat</b> <span class="vol">KZ Metlika</span></span><i class="f" aria-hidden="true"></i><span class=two><b class="pr">3,80</b><b class="pr"><small>1 l</small>26,00</b></span></div><p class="d">cvetličen, blago sladek <span class="en" lang="en">floral, gently sweet</span></p></div></div><div class="grp"><h4>Rosé</h4><div class="it wine"><div class="ln"><span class="nm"><b>Batič Rosé, polsuho</b> <span class="en" lang="en">medium dry</span></span><i class="f" aria-hidden="true"></i><span class=two><b class="pr">7,00</b><b class="pr">56,00</b></span></div><p class="d">malina, češnja, gozdna jagoda <span class="en" lang="en">raspberry, cherry, wild strawberry</span></p></div></div><div class="grp"><h4>Rdeče <span class="en" lang="en">Red</span></h4><div class="it wine"><div class="ln"><span class="nm"><b>Refošk</b> <span class="vol">Simčič Kojsko</span></span><i class="f" aria-hidden="true"></i><span class=two><b class="pr">3,90</b><b class="pr"><small>1 l</small>28,00</b></span></div><p class="d">lahek, suh, malina <span class="en" lang="en">light, dry, raspberry</span></p></div><div class="it wine"><div class="ln"><span class="nm"><b>Teran PTP</b> <span class="vol">Vinakras</span></span><i class="f" aria-hidden="true"></i><span class=two><b class="pr">4,50</b><b class="pr"><small>1 l</small>30,00</b></span></div><p class="d">kraška klasika, k pršutu <span class="en" lang="en">Karst classic, with prosciutto</span></p></div><div class="it wine"><div class="ln"><span class="nm"><b>Cabernet sauvignon</b> <span class="vol">Jakončič</span></span><i class="f" aria-hidden="true"></i><span class=two><b class="pr">5,00</b><b class="pr">33,00</b></span></div><p class="d">poln: gozdni sadeži, hrastov sod <span class="en" lang="en">full: forest fruits, oak</span></p></div><div class="it wine"><div class="ln"><span class="nm"><b>Modra frankinja</b> <span class="vol">Cene Prevc</span></span><i class="f" aria-hidden="true"></i><span class=two><b class="pr">5,50</b><b class="pr">36,00</b></span></div><p class="d">sadna, začimbna, elegantna <span class="en" lang="en">fruity, spicy, elegant</span></p></div></div></div></article>
+<article class="sec cat" id="c-penine" style="--c:#E2BB78"><div class="pad"><h3>Penine <span class="en" lang="en">Sparkling wine</span></h3><div class="grp"><h4>Penine <span class="en" lang="en">Sparkling</span></h4><p class="cols"><span>kozarec<br>0,1 l</span><span>steklenica<br>0,75 l</span></p><div class="it wine"><div class="ln"><span class="nm"><b>Prosecco Grande Vento</b></span><i class="f" aria-hidden="true"></i><span class=two><b class="pr">4,20</b><b class="pr">29,00</b></span></div><p class="d">ekstra suh, lahek, svež <span class="en" lang="en">extra dry, light, fresh</span></p></div><div class="it wine"><div class="ln"><span class="nm"><b>Istenič No. 1 Brut</b></span><i class="f" aria-hidden="true"></i><span class=two><b class="pr">6,50</b><b class="pr">45,00</b></span></div><p class="d">suh, fin, note kruha <span class="en" lang="en">dry, fine, notes of bread</span></p></div><div class="it wine"><div class="ln"><span class="nm"><b>Teranova penina, polsuha</b> <span class="en" lang="en">medium dry</span> <span class="vol">Štolfa, Dutovlje</span></span><i class="f" aria-hidden="true"></i><span class=two><b class="pr">6,00</b><b class="pr">39,00</b></span></div><p class="d">rdeča kraška penina, sadna <span class="en" lang="en">red Karst sparkling wine, fruity</span></p></div><div class="it wine"><div class="ln"><span class="nm"><b>Luc Belaire Rosé</b></span><i class="f" aria-hidden="true"></i><span class=two><b class="pr">–</b><b class="pr">72,00</b></span></div><p class="d">francoska rosé penina <span class="en" lang="en">French sparkling rosé</span></p></div></div><div class="grp"><h4>Hišno <span class="en" lang="en">House</span></h4><div class="it"><div class="ln"><span class="nm"><b>Hišna penina</b> <span class="en" lang="en">House sparkling</span> <span class="vol">0,1 l</span></span><i class="f" aria-hidden="true"></i><b class=pr>3,80</b></div></div><div class="it"><div class="ln"><span class="nm"><b>Hišno belo</b> <span class="en" lang="en">House white</span> <span class="vol">0,1 l</span></span><i class="f" aria-hidden="true"></i><b class=pr>3,20</b></div></div><div class="it"><div class="ln"><span class="nm"><b>Hišno rdeče</b> <span class="en" lang="en">House red</span> <span class="vol">0,1 l</span></span><i class="f" aria-hidden="true"></i><b class=pr>3,20</b></div></div><div class="it"><div class="ln"><span class="nm"><b>Špricer 1+1</b> <span class="en" lang="en">Wine spritzer</span> <span class="vol">0,2 l</span></span><i class="f" aria-hidden="true"></i><b class=pr>4,10</b></div></div><div class="it"><div class="ln"><span class="nm"><b>Špricer 2+1</b> <span class="en" lang="en">Wine spritzer</span> <span class="vol">0,3 l</span></span><i class="f" aria-hidden="true"></i><b class=pr>5,90</b></div></div></div></div></article>
+<article class="sec cat" id="c-spritzi" style="--c:#FF9650"><div class="pad"><h3>Spritzi <span class="en" lang="en">Spritzes</span></h3><div class="grp"><h4>Spritzi <span class="en" lang="en">Spritzes</span></h4><div class="it"><div class="ln"><span class="nm"><b>Martini Fiero spritz</b></span><i class="f" aria-hidden="true"></i><b class=pr>7,50</b></div></div><div class="it"><div class="ln"><span class="nm"><b>Aperol spritz</b></span><i class="f" aria-hidden="true"></i><b class=pr>7,50</b></div></div><div class="it"><div class="ln"><span class="nm"><b>Sarti spritz</b></span><i class="f" aria-hidden="true"></i><b class=pr>7,50</b></div></div><div class="it"><div class="ln"><span class="nm"><b>Limoncello spritz</b></span><i class="f" aria-hidden="true"></i><b class=pr>7,50</b></div></div><div class="it"><div class="ln"><span class="nm"><b>Mimoza</b></span><i class="f" aria-hidden="true"></i><b class=pr>6,90</b></div><p class="d">penina s pomarančnim sokom <span class="en" lang="en">sparkling wine with orange juice</span></p></div></div><div class="grp"><h4>Martini</h4><div class="it"><div class="ln"><span class="nm"><b>Espresso martini</b></span><i class="f" aria-hidden="true"></i><b class=pr>9,00</b></div><p class="d">Finlandia vodka, sveži espresso, kavni liker <span class="en" lang="en">Finlandia vodka, fresh espresso, coffee liqueur</span></p></div><div class="it"><div class="ln"><span class="nm"><b>Baileys espresso martini</b></span><i class="f" aria-hidden="true"></i><b class=pr>9,50</b></div><p class="d">espresso martini z Baileysom <span class="en" lang="en">espresso martini with Baileys</span></p></div><div class="it"><div class="ln"><span class="nm"><b>Pornstar martini</b></span><i class="f" aria-hidden="true"></i><b class=pr>9,50</b></div><p class="d">vanilijeva vodka in pasijonka, ob strani penina <span class="en" lang="en">vanilla vodka and passion fruit, sparkling wine on the side</span></p></div></div></div></article>
+<article class="sec cat" id="c-koktajli" style="--c:#4FC6BC"><div class="pad"><h3>Koktajli <span class="en" lang="en">Cocktails</span></h3><div class="grp"><h4>Klasike <span class="en" lang="en">Classics</span></h4><div class="it"><div class="ln"><span class="nm"><b>Bombay Sapphire &amp; Tonic</b></span><i class="f" aria-hidden="true"></i><b class=pr>8,00</b></div><p class="d">Bombay Sapphire gin, Schweppes Tonic Water</p></div><div class="it"><div class="ln"><span class="nm"><b>Sivkin gin tonic</b> <span class="en" lang="en">Lavender gin tonic</span></span><i class="f" aria-hidden="true"></i><b class=pr>8,50</b></div><p class="d">Bombay Sapphire gin, Schweppes Tonic Water, sivka <span class="en" lang="en">lavender</span></p></div><div class="it"><div class="ln"><span class="nm"><b>Moscow Mule</b></span><i class="f" aria-hidden="true"></i><b class=pr>9,00</b></div><p class="d">Finlandia vodka, Three Cents Ginger Beer, limeta <span class="en" lang="en">lime</span></p></div><div class="it"><div class="ln"><span class="nm"><b>Patrón Paloma</b></span><i class="f" aria-hidden="true"></i><b class=pr>11,00</b></div><p class="d">tekila Patrón Silver, Three Cents Pink Grapefruit Soda</p></div><div class="it"><div class="ln"><span class="nm"><b>Negroni</b></span><i class="f" aria-hidden="true"></i><b class=pr>9,00</b></div><p class="d">Bombay Sapphire gin, Martini Riserva Speciale Bitter, Martini Rosso</p></div><div class="it"><div class="ln"><span class="nm"><b>Whiskey sour</b></span><i class="f" aria-hidden="true"></i><b class=pr>9,50</b></div><p class="d">Woodford Reserve, limona, sladkor, penilec <span class="en" lang="en">Woodford Reserve, lemon, sugar, foam</span></p></div><div class="it"><div class="ln"><span class="nm"><b>Cuba Libre</b></span><i class="f" aria-hidden="true"></i><b class=pr>7,80</b></div><p class="d">Bacardi Carta Blanca rum, Coca-Cola, limeta <span class="en" lang="en">lime</span></p></div><div class="it"><div class="ln"><span class="nm"><b>Viski s Coca-Colo</b></span><i class="f" aria-hidden="true"></i><b class=pr>7,80</b></div><p class="d">Jack Daniel&#x27;s Old No. 7, Coca-Cola</p></div></div></div></article>
+<article class="sec cat" id="c-mojito" style="--c:#7DDC9E"><div class="pad"><h3>Hugo in mojito <span class="en" lang="en">Hugo and mojito</span></h3><div class="grp"><h4>Hugo in prijatelji <span class="en" lang="en">Hugo and friends</span></h4><div class="it"><div class="ln"><span class="nm"><b>Hugo</b></span><i class="f" aria-hidden="true"></i><b class=pr>7,50</b></div><p class="d">bezeg, meta in penina: poletje v kozarcu <span class="en" lang="en">elderflower, mint and sparkling wine: summer in a glass</span></p></div><div class="it"><div class="ln"><span class="nm"><b>Valentino</b></span><i class="f" aria-hidden="true"></i><b class=pr>7,50</b></div><p class="d">jagoda in bezeg s penino, sočen in svež <span class="en" lang="en">strawberry and elderflower with sparkling wine, juicy and fresh</span></p></div><div class="it"><div class="ln"><span class="nm"><b>Versace</b></span><i class="f" aria-hidden="true"></i><b class=pr>7,50</b></div><p class="d">mango s penino, tropski in zlat <span class="en" lang="en">mango with sparkling wine, tropical and golden</span></p></div><div class="it"><div class="ln"><span class="nm"><b>Boss</b></span><i class="f" aria-hidden="true"></i><b class=pr>8,50</b></div><p class="d">borovnica z rdečo kraško penino, temen in eleganten <span class="en" lang="en">blueberry with red sparkling Teran, dark and elegant</span></p></div><div class="it"><div class="ln"><span class="nm"><b>Tom Ford</b></span><i class="f" aria-hidden="true"></i><b class=pr>8,50</b></div><p class="d">Bombay Sapphire gin, pasijonka in Martini Prosecco, drzen in aromatičen <span class="en" lang="en">Bombay Sapphire gin, passion fruit and Martini Prosecco, bold and aromatic</span></p></div><div class="it"><div class="ln"><span class="nm"><b>Klein</b></span><i class="f" aria-hidden="true"></i><b class=pr>6,50</b></div><p class="d">vsa svežina Huga, brez alkohola <span class="en" lang="en">Hugo&#x27;s freshness, alcohol-free</span></p></div></div><div class="grp"><h4>Mojito na tri načine <span class="en" lang="en">Mojito three ways</span><span class="note">0,4 l</span></h4><div class="it"><div class="ln"><span class="nm"><b>Portofino</b></span><i class="f" aria-hidden="true"></i><b class=pr>9,00</b></div><p class="d">klasični mojito: Bacardi Carta Blanca rum, limeta in sveža meta, osvežilen <span class="en" lang="en">classic mojito: Bacardi Carta Blanca rum, lime and fresh mint, refreshing</span></p></div><div class="it"><div class="ln"><span class="nm"><b>Testarossa</b></span><i class="f" aria-hidden="true"></i><b class=pr>10,00</b></div><p class="d">malinov mojito: Bacardi Carta Blanca rum, maline, limeta in meta, saden in živahen <span class="en" lang="en">raspberry mojito: Bacardi Carta Blanca rum, raspberries, lime and mint, fruity and lively</span></p></div><div class="it"><div class="ln"><span class="nm"><b>Luce</b></span><i class="f" aria-hidden="true"></i><b class=pr>6,50</b></div><p class="d">mojito brez alkohola: limeta, meta in soda, enako svež <span class="en" lang="en">alcohol-free mojito: lime, mint and soda, just as fresh</span></p></div></div></div></article>
+
+    </div>
+    <div class="sec legal">
+      <div class="pad">
+        <p class="age"><i aria-hidden="true">18+</i><span>Alkoholnih pijač ne strežemo mlajšim od 18 let.</span></p>
+        <p>Informacije o alergenih (14 obveznih alergenov) so v mapi na točilnem pultu. Za dodatna pojasnila vprašajte osebje.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec visit" id="kje" aria-labelledby="kjeTitle">
     <div class="pad">
-      <p class="gt">Sobota, 19. 12. 2026</p>
-      <ul class="rows">
-        <li class="r"><b>Začetek</b><i class="f" aria-hidden="true"></i><span class="p">17.00</span></li>
-        <li class="r"><b>Novo ime</b><i class="f" aria-hidden="true"></i><span class="p hot">18.30</span></li>
-        <li class="r"><b>DJ Pick'n'Roll</b><i class="f" aria-hidden="true"></i><span class="p">do 23.00</span></li>
-        <li class="r"><b>Vstop</b><i class="f" aria-hidden="true"></i><span class="p">prost</span></li>
-      </ul>
+      <h2 id="kjeTitle">Se vidimo v&nbsp;kavarni.</h2>
       <p class="where"><b>Grad Tivoli, Pod turnom 3</b>V stavbi MGLC, na koncu Jakopičevega sprehajališča.<br>
         <a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=Grad%20Tivoli%2C%20Pod%20turnom%203%2C%20Ljubljana" target="_blank" rel="noopener noreferrer">Odpri zemljevid</a></p>
+      <div class="crew" aria-hidden="true"><svg viewBox="0 0 446 156" width="446" height="156" xmlns="http://www.w3.org/2000/svg"><path class="head" d="M46.4,25.7 C46.3,28.1 45.9,31.2 44.5,33.1 C43.1,35.0 40.2,36.5 37.9,37.0 C35.6,37.6 32.6,37.2 30.5,36.3 C28.3,35.3 26.2,33.3 25.0,31.3 C23.8,29.2 23.0,26.3 23.2,23.9 C23.4,21.5 24.6,18.9 26.1,17.0 C27.6,15.1 29.9,13.4 32.2,12.7 C34.4,12.1 37.5,12.2 39.6,13.1 C41.7,14.1 43.8,16.3 44.9,18.4 C46.0,20.5 46.5,23.2 46.4,25.7Z" stroke-width="3.1"/><path class="neck" d="M33.7,41.4 C33.8,43.1 33.8,48.0 34.0,51.4 C34.1,54.7 34.6,58.0 34.7,61.3 C34.7,64.6 34.3,68.0 34.3,71.3 C34.3,74.6 34.5,77.9 34.5,81.2 C34.4,84.6 34.0,89.5 34.0,91.2" stroke-width="3.4"/><path d="M33.5,91.3 C34.1,92.9 36.3,97.6 37.1,100.9 C37.9,104.1 37.5,107.7 38.3,111.0 C39.2,114.3 41.2,117.2 42.4,120.4 C43.5,123.6 44.2,126.9 45.0,130.2 C45.9,133.5 46.8,136.7 47.6,140.0 C48.3,143.3 49.3,148.3 49.6,149.9" stroke-width="3.6"/><path d="M33.7,91.1 C33.4,93.1 32.9,99.0 31.8,102.8 C30.7,106.6 28.2,109.9 27.0,113.7 C25.8,117.4 25.6,121.4 24.6,125.2 C23.7,129.1 22.5,132.8 21.4,136.6 C20.4,140.4 18.9,146.1 18.4,147.9" stroke-width="4.1"/><path d="M49.4,150.1 C49.8,150.3 51.2,150.8 52.1,150.9 C53.0,151.0 53.8,151.0 54.7,150.7 C55.6,150.5 57.0,149.7 57.4,149.5" stroke-width="3.3"/><path d="M18.6,147.8 C19.0,147.8 20.4,148.0 21.3,147.8 C22.2,147.7 23.0,147.0 23.9,146.9 C24.8,146.9 26.2,147.4 26.6,147.5" stroke-width="3.9"/><path d="M34.2,43.7 C33.5,45.3 31.4,50.4 30.0,53.8 C28.6,57.1 27.3,60.5 25.7,63.8 C24.1,67.1 21.8,70.1 20.3,73.4 C18.8,76.7 18.0,80.3 16.7,83.7 C15.5,87.1 13.4,92.2 12.8,93.9" stroke-width="3.4"/><path d="M34.1,43.5 C35.4,44.6 39.4,47.9 41.8,50.2 C44.3,52.5 46.9,54.7 49.0,57.4 C51.2,60.0 52.4,63.6 54.7,66.1 C57.1,68.5 60.4,70.0 63.0,72.2 C65.6,74.4 68.1,76.7 70.4,79.2 C72.7,81.7 75.8,85.8 76.9,87.1" stroke-width="3.4"/><circle class="face" cx="30.8" cy="23.0" r="1.6"/><circle class="face" cx="39.8" cy="23.0" r="1.6"/><path class="mouth" d="M30.8,29.0 C31.5,29.4 33.5,31.4 35.0,31.3 C36.5,31.2 39.0,28.9 39.8,28.4" stroke-width="1.7"/><path class="head" d="M116.0,13.0 C118.2,12.1 121.2,12.1 123.5,12.7 C125.9,13.2 128.6,14.5 130.1,16.3 C131.7,18.1 132.7,21.0 133.0,23.5 C133.3,26.0 132.9,29.2 131.7,31.3 C130.4,33.3 127.8,34.8 125.6,35.7 C123.4,36.7 120.7,37.4 118.5,36.9 C116.2,36.5 113.6,35.0 112.0,33.2 C110.4,31.4 109.0,28.6 108.7,26.1 C108.5,23.6 109.1,20.5 110.3,18.3 C111.5,16.1 113.8,14.0 116.0,13.0Z" stroke-width="3.7"/><path class="neck" d="M119.9,41.4 C119.7,43.1 119.1,48.0 119.0,51.4 C118.8,54.7 118.8,58.0 119.0,61.3 C119.1,64.6 119.8,68.0 119.9,71.3 C119.9,74.6 119.2,77.9 119.3,81.2 C119.4,84.6 120.3,89.5 120.5,91.2" stroke-width="3.6"/><path d="M120.2,91.2 C120.5,93.1 121.2,99.1 122.0,103.1 C122.8,107.0 124.0,110.8 124.8,114.7 C125.6,118.7 126.2,122.6 126.8,126.6 C127.5,130.5 127.9,134.6 128.8,138.5 C129.7,142.4 131.7,148.1 132.3,150.0" stroke-width="3.9"/><path d="M120.1,91.2 C119.6,93.1 118.1,98.7 117.2,102.5 C116.3,106.3 115.3,110.0 114.6,113.8 C113.8,117.6 113.2,121.4 112.5,125.3 C111.8,129.1 111.3,132.9 110.5,136.7 C109.8,140.5 108.4,146.2 108.0,148.1" stroke-width="3.1"/><path d="M132.3,149.5 C132.8,149.7 134.1,150.8 135.0,151.0 C135.9,151.2 136.8,150.9 137.7,150.7 C138.5,150.6 139.9,150.2 140.3,150.1" stroke-width="3.1"/><path d="M107.7,148.1 C108.1,148.1 109.5,148.2 110.3,148.2 C111.2,148.3 112.1,148.4 113.0,148.5 C113.9,148.5 115.2,148.5 115.7,148.5" stroke-width="3.4"/><path d="M119.6,43.2 C118.4,44.4 115.0,48.2 112.6,50.6 C110.1,53.0 107.5,55.1 105.1,57.5 C102.7,59.9 100.7,62.7 98.3,65.1 C95.9,67.5 93.0,69.4 90.7,71.9 C88.5,74.5 87.2,78.0 84.8,80.4 C82.5,82.9 77.9,85.5 76.5,86.5" stroke-width="3.6"/><path d="M119.9,43.7 C121.2,44.8 125.4,47.8 127.8,50.2 C130.2,52.6 132.2,55.5 134.5,57.9 C136.9,60.3 139.8,62.2 142.0,64.8 C144.3,67.3 145.9,70.5 148.1,73.1 C150.3,75.7 152.7,78.1 155.2,80.4 C157.6,82.8 161.5,86.1 162.8,87.2" stroke-width="3.8"/><circle class="face" cx="116.8" cy="23.0" r="1.6"/><circle class="face" cx="125.8" cy="23.0" r="1.6"/><path class="mouth" d="M116.8,29.0 C117.5,29.4 119.5,31.4 121.0,31.3 C122.5,31.2 125.0,28.9 125.8,28.4" stroke-width="2.7"/><path class="head" d="M197.6,16.8 C199.0,14.8 201.6,12.9 203.8,12.3 C206.1,11.8 209.2,12.3 211.3,13.3 C213.5,14.3 215.5,16.2 216.8,18.3 C218.0,20.3 219.0,23.1 219.0,25.5 C218.9,27.9 217.9,30.9 216.5,32.8 C215.0,34.8 212.4,36.6 210.1,37.1 C207.9,37.7 205.0,36.9 202.8,36.0 C200.6,35.1 198.2,33.5 196.9,31.5 C195.7,29.5 195.0,26.6 195.1,24.1 C195.3,21.6 196.1,18.8 197.6,16.8Z" stroke-width="3.4"/><path class="neck" d="M206.4,41.4 C206.4,43.1 206.6,48.0 206.5,51.4 C206.5,54.7 206.2,58.0 206.1,61.3 C206.1,64.6 206.0,68.0 206.0,71.3 C206.1,74.6 206.6,77.9 206.7,81.2 C206.8,84.6 206.6,89.5 206.5,91.2" stroke-width="3.3"/><path d="M206.5,91.1 C207.0,92.7 208.8,97.5 209.4,100.8 C210.0,104.1 209.8,107.7 210.3,111.0 C210.9,114.4 211.5,117.7 212.7,120.9 C213.8,124.1 216.1,127.0 217.2,130.2 C218.3,133.3 218.8,136.7 219.5,140.0 C220.2,143.3 221.2,148.3 221.5,150.0" stroke-width="3.6"/><path d="M205.8,91.1 C205.3,93.1 204.1,98.8 203.2,102.6 C202.3,106.4 201.3,110.3 200.1,114.0 C199.0,117.7 197.3,121.4 196.1,125.1 C195.0,128.9 194.2,132.7 193.2,136.5 C192.3,140.3 190.8,146.0 190.3,147.9" stroke-width="3.6"/><path d="M221.4,150.3 C221.8,150.2 223.2,149.8 224.1,149.8 C225.0,149.8 225.8,150.1 226.7,150.1 C227.6,150.1 229.0,149.8 229.4,149.8" stroke-width="3.6"/><path d="M190.6,148.3 C191.0,148.1 192.4,147.2 193.3,147.1 C194.2,146.9 195.0,147.2 195.9,147.5 C196.8,147.7 198.2,148.2 198.6,148.4" stroke-width="3.9"/><path d="M205.7,43.3 C204.6,44.6 201.3,48.5 199.0,51.0 C196.7,53.5 194.5,56.1 191.9,58.3 C189.4,60.6 186.1,62.1 183.7,64.5 C181.4,67.0 180.0,70.4 177.8,73.0 C175.6,75.6 172.9,77.7 170.4,80.0 C168.0,82.4 164.3,85.9 163.0,87.0" stroke-width="3.9"/><path d="M206.1,43.5 C207.1,44.9 209.9,49.3 212.3,51.7 C214.6,54.1 217.7,55.9 220.2,58.2 C222.8,60.4 225.2,62.8 227.6,65.2 C230.1,67.5 232.6,69.8 235.0,72.2 C237.3,74.7 239.4,77.4 241.8,79.8 C244.1,82.3 248.0,85.6 249.2,86.8" stroke-width="4.0"/><circle class="face" cx="202.8" cy="23.0" r="1.6"/><circle class="face" cx="211.8" cy="23.0" r="1.6"/><path class="mouth" d="M202.8,29.0 C203.5,29.4 205.5,31.4 207.0,31.3 C208.5,31.2 211.0,28.9 211.8,28.4" stroke-width="2.3"/><path class="head" d="M305.2,23.6 C305.4,26.0 304.5,29.1 303.2,31.1 C302.0,33.2 299.8,35.1 297.7,36.1 C295.5,37.1 292.6,37.6 290.3,37.1 C288.0,36.6 285.2,35.1 283.7,33.3 C282.2,31.4 281.3,28.4 281.1,25.9 C280.9,23.4 281.4,20.4 282.6,18.4 C283.9,16.3 286.3,14.7 288.5,13.8 C290.6,12.8 293.4,12.0 295.7,12.5 C297.9,13.0 300.3,14.9 301.9,16.7 C303.5,18.6 305.0,21.2 305.2,23.6Z" stroke-width="3.5"/><path class="neck" d="M291.6,41.4 C291.7,43.1 292.1,48.0 292.3,51.4 C292.4,54.7 292.3,58.0 292.5,61.3 C292.6,64.6 293.0,68.0 292.9,71.3 C292.8,74.6 291.8,77.9 291.6,81.2 C291.4,84.6 291.7,89.5 291.7,91.2" stroke-width="4.1"/><path d="M292.2,91.2 C292.7,93.1 294.0,99.0 295.0,102.9 C295.9,106.7 297.2,110.6 297.9,114.5 C298.5,118.5 298.4,122.6 298.9,126.6 C299.4,130.6 300.1,134.5 300.9,138.4 C301.8,142.3 303.5,148.1 304.0,150.1" stroke-width="3.9"/><path d="M291.5,91.1 C291.3,93.0 291.0,98.9 290.1,102.7 C289.2,106.5 286.9,109.9 286.0,113.7 C285.2,117.5 285.7,121.6 285.1,125.4 C284.4,129.2 282.9,132.8 282.1,136.6 C281.2,140.4 280.2,146.1 279.8,148.0" stroke-width="3.8"/><path d="M304.3,150.3 C304.8,150.3 306.1,150.2 307.0,150.3 C307.9,150.3 308.8,150.5 309.7,150.5 C310.5,150.5 311.9,150.2 312.3,150.1" stroke-width="3.7"/><path d="M279.7,147.7 C280.1,147.9 281.5,148.7 282.3,148.7 C283.2,148.8 284.1,148.1 285.0,148.0 C285.9,147.8 287.2,147.7 287.7,147.6" stroke-width="3.8"/><path d="M292.0,43.6 C290.8,44.8 287.1,48.3 284.7,50.7 C282.3,53.1 280.1,55.7 277.6,58.0 C275.1,60.3 272.3,62.3 269.8,64.6 C267.3,66.9 264.7,69.1 262.5,71.7 C260.3,74.3 259.0,77.8 256.8,80.4 C254.6,83.0 250.6,86.2 249.4,87.4" stroke-width="3.4"/><path d="M292.0,43.6 C293.2,44.8 297.1,48.1 299.4,50.6 C301.6,53.2 303.3,56.3 305.6,58.8 C307.8,61.4 310.3,63.7 312.8,66.0 C315.3,68.2 318.2,70.2 320.6,72.6 C323.0,75.0 324.6,78.1 327.1,80.5 C329.5,82.9 333.9,85.8 335.2,86.8" stroke-width="3.6"/><circle class="face" cx="288.8" cy="23.0" r="1.6"/><circle class="face" cx="297.8" cy="23.0" r="1.6"/><path class="mouth" d="M288.8,29.0 C289.5,29.4 291.5,31.4 293.0,31.3 C294.5,31.2 297.0,28.9 297.8,28.4" stroke-width="2.6"/><path class="head" d="M373.5,13.5 C375.5,12.4 378.5,12.4 380.9,12.8 C383.3,13.2 386.0,14.1 387.8,15.8 C389.5,17.4 390.9,20.4 391.3,22.8 C391.6,25.3 391.1,28.5 389.9,30.6 C388.7,32.7 386.2,34.4 384.1,35.4 C382.0,36.4 379.4,36.9 377.2,36.7 C374.9,36.4 371.9,35.4 370.4,33.7 C368.8,32.0 367.9,29.0 367.7,26.6 C367.4,24.2 367.8,21.5 368.8,19.4 C369.8,17.2 371.5,14.6 373.5,13.5Z" stroke-width="3.8"/><path class="neck" d="M378.3,41.4 C378.2,43.1 377.8,48.0 377.8,51.4 C377.8,54.7 378.6,58.0 378.5,61.3 C378.4,64.6 377.5,68.0 377.4,71.3 C377.2,74.6 377.3,77.9 377.5,81.2 C377.7,84.6 378.3,89.5 378.5,91.2" stroke-width="3.5"/><path d="M377.5,91.3 C378.2,92.9 380.4,97.6 381.5,100.8 C382.5,104.0 383.3,107.3 384.0,110.6 C384.8,113.9 385.3,117.2 386.0,120.5 C386.6,123.9 386.9,127.3 387.7,130.6 C388.4,133.9 389.4,137.1 390.4,140.3 C391.4,143.5 393.1,148.3 393.6,149.9" stroke-width="3.6"/><path d="M378.4,91.3 C377.8,93.2 376.0,98.8 375.0,102.6 C373.9,106.3 373.0,110.2 372.0,114.0 C370.9,117.7 369.6,121.4 368.7,125.3 C367.7,129.1 367.4,133.1 366.4,136.8 C365.3,140.6 363.0,146.1 362.3,147.9" stroke-width="3.4"/><path d="M393.4,150.2 C393.8,150.3 395.2,150.9 396.1,150.7 C397.0,150.5 397.8,149.2 398.7,149.0 C399.6,148.8 401.0,149.5 401.4,149.7" stroke-width="3.8"/><path d="M362.6,148.4 C363.0,148.3 364.4,147.5 365.3,147.5 C366.2,147.6 367.0,148.6 367.9,148.7 C368.8,148.9 370.2,148.3 370.6,148.2" stroke-width="3.4"/><path d="M378.4,44.0 C377.2,45.2 374.2,49.4 371.6,51.6 C369.0,53.8 365.3,54.9 362.8,57.2 C360.2,59.4 358.3,62.3 356.1,64.9 C354.0,67.6 352.1,70.5 349.8,73.0 C347.4,75.4 344.5,77.3 342.1,79.7 C339.7,82.1 336.5,86.1 335.4,87.4" stroke-width="3.6"/><path class="arm" d="M378.0,43.5 C379.6,44.4 384.3,47.3 387.6,48.8 C390.9,50.2 394.6,50.8 397.9,52.3 C401.2,53.8 405.3,58.8 407.3,57.8 C409.3,56.9 409.1,50.3 410.0,46.6 C411.0,42.9 411.9,39.3 413.1,35.7 C414.4,32.2 416.5,28.9 417.6,25.3 C418.7,21.7 419.2,15.9 419.5,14.1" stroke-width="3.1"/><path class="mark" d="M428.0,11.2 C428.6,12.2 431.1,15.0 431.5,17.2 C431.9,19.4 430.7,23.0 430.5,24.2" stroke-width="2.8"/><path class="mark" d="M434.0,13.2 C434.7,14.4 437.6,17.7 438.0,20.2 C438.4,22.7 436.8,26.9 436.5,28.2" stroke-width="2.8"/><circle class="face" cx="374.8" cy="23.0" r="1.6"/><circle class="face" cx="383.8" cy="23.0" r="1.6"/><path class="mouth" d="M374.8,29.0 C375.5,29.4 377.5,31.4 379.0,31.3 C380.5,31.2 383.0,28.9 383.8,28.4" stroke-width="2.2"/><path class="grip" d="M74.7,87.3 C75.1,86.6 75.8,86.1 76.4,85.8 C77.1,85.4 77.9,85.2 78.6,85.3 C79.2,85.4 80.0,85.9 80.5,86.5 C81.0,87.0 81.5,87.7 81.6,88.4 C81.7,89.1 81.6,90.1 81.3,90.7 C80.9,91.4 80.3,92.1 79.7,92.4 C79.0,92.7 78.2,92.7 77.5,92.6 C76.7,92.4 75.9,92.2 75.4,91.7 C74.9,91.2 74.6,90.3 74.5,89.6 C74.4,88.8 74.4,87.9 74.7,87.3Z" stroke-width="2.6"/><path class="grip" d="M167.1,87.2 C167.4,87.9 167.5,88.7 167.5,89.5 C167.4,90.2 167.0,91.0 166.6,91.5 C166.1,92.0 165.4,92.5 164.7,92.6 C164.0,92.8 163.1,92.8 162.4,92.5 C161.8,92.2 161.1,91.5 160.8,90.9 C160.4,90.2 160.2,89.3 160.3,88.5 C160.4,87.8 160.8,86.9 161.3,86.4 C161.8,85.8 162.6,85.4 163.3,85.3 C164.0,85.1 165.0,85.2 165.6,85.5 C166.2,85.8 166.8,86.6 167.1,87.2Z" stroke-width="3.1"/><path class="grip" d="M248.9,85.4 C249.6,85.2 250.5,85.3 251.1,85.5 C251.8,85.8 252.5,86.3 252.9,86.9 C253.3,87.4 253.7,88.3 253.7,89.0 C253.6,89.8 253.3,90.6 252.8,91.2 C252.4,91.8 251.7,92.3 251.1,92.5 C250.4,92.7 249.5,92.8 248.9,92.5 C248.2,92.3 247.5,91.8 247.0,91.2 C246.6,90.6 246.3,89.7 246.3,89.0 C246.4,88.2 246.7,87.4 247.1,86.8 C247.6,86.2 248.2,85.6 248.9,85.4Z" stroke-width="3.2"/><path class="grip" d="M336.2,92.8 C335.5,92.9 334.6,92.6 334.0,92.1 C333.4,91.7 332.9,91.0 332.7,90.3 C332.4,89.7 332.4,88.8 332.6,88.0 C332.7,87.3 333.1,86.5 333.7,86.0 C334.2,85.6 335.1,85.4 335.8,85.4 C336.5,85.4 337.4,85.5 338.0,85.8 C338.6,86.2 339.1,87.0 339.4,87.6 C339.6,88.3 339.7,89.3 339.5,90.0 C339.3,90.7 338.9,91.5 338.3,91.9 C337.7,92.4 336.9,92.8 336.2,92.8Z" stroke-width="2.6"/></svg></div>
     </div>
   </section>
-
-  <!-- sign-up -->
-  <section id="ask" class="sec" aria-labelledby="askTitle">
-    <div class="vt" aria-hidden="true"><span>Prijava</span></div>
-    <div class="band pad">
-      <div class="waver" id="waver" aria-hidden="true"></div>
-      <h2 id="askTitle">Prijavi se</h2>
-      <p>S prijavo nam pomagaš, da vemo, koliko vas bo.</p>
-    </div>
-    <form id="form" class="pad" novalidate>
-      <div class="f">
-        <label class="lbl" for="name">Ime in priimek</label>
-        <input class="inp" id="name" name="name" type="text" autocomplete="name" autocapitalize="words" maxlength="80" required aria-describedby="nameErr">
-        <p class="err" id="nameErr" hidden></p>
-      </div>
-      <div class="f">
-        <label class="lbl" for="phone">Telefon</label>
-        <input class="inp" id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="24" placeholder="041 234 567" required aria-describedby="phoneHint phoneErr">
-        <p class="hint" id="phoneHint">Oglasimo se, če se kaj spremeni, in te povabimo na naslednje dogodke.</p>
-        <p class="err" id="phoneErr" hidden></p>
-      </div>
-      <fieldset class="f" aria-describedby="countHint countErr">
-        <legend class="lbl">Koliko vas pride?</legend>
-        <div class="count" id="countChips">
-          <label class="pick"><input type="radio" name="count" value="1"><span>1</span></label>
-          <label class="pick"><input type="radio" name="count" value="2"><span>2</span></label>
-          <label class="pick"><input type="radio" name="count" value="3"><span>3</span></label>
-          <label class="pick"><input type="radio" name="count" value="4+" aria-label="4 ali več"><span>4+</span></label>
-        </div>
-        <div class="crewlive draw" id="crewLive" aria-hidden="true"></div>
-        <p class="hint" id="countHint">Štej tudi sebe.</p>
-        <p class="err" id="countErr" hidden></p>
-      </fieldset>
-      <fieldset class="f">
-        <legend class="lbl">Od kod veš za dogodek? <span class="opt">(neobvezno)</span></legend>
-        <div class="tags">
-          <label class="pick"><input type="checkbox" name="src" value="prijatelj"><span>Prijatelji</span></label>
-          <label class="pick"><input type="checkbox" name="src" value="Instagram"><span>Instagram</span></label>
-          <label class="pick"><input type="checkbox" name="src" value="faks"><span>Faks</span></label>
-          <label class="pick"><input type="checkbox" name="src" value="gimnazija"><span>Gimnazija</span></label>
-          <label class="pick"><input type="checkbox" name="src" value="drugo"><span>Drugo</span></label>
-        </div>
-      </fieldset>
-      <div class="hp" aria-hidden="true"><label>Spletna stran <input type="text" name="website" id="website" tabindex="-1" autocomplete="off"></label></div>
-      <p class="note">Podatke uporabimo samo za ta dogodek. <a href="#zasebnost">Več o zasebnosti</a></p>
-      <button class="go" id="go" type="submit"><span class="lab" id="goLab">Pridem</span></button>
-      <p class="status" id="status" role="status" aria-live="polite"></p>
-    </form>
-  </section>
-
-
-  <!-- confirmation (also the calendar-only view behind #koledar) -->
-  <section id="done" class="sec" aria-labelledby="doneTitle" hidden>
-    <div class="vt" aria-hidden="true"><span>Se vidimo</span></div>
-    <div class="band pad">
-      <h2 id="doneTitle" tabindex="-1">Hvala!</h2>
-      <p id="doneBandSub">Se vidimo v soboto.</p>
-    </div>
-    <div class="pad">
-      <div class="crew" id="crew" aria-hidden="true"></div>
-      <p class="done-line" id="doneLine">Prijava je zabeležena.</p>
-      <p class="done-sub" id="doneSub">19. 12., od 17.00, Grad Tivoli.</p>
-      <button class="btn primary signup" id="signup" type="button" hidden>Prijavi se na odprtje</button>
-      <div class="cal" id="calBox">
-        <h3 id="calTitle">Dodaj v koledar</h3>
-        <p class="hint" id="calHint" hidden></p>
-        <div class="btns" id="calBtns"></div>
-        <div class="escape" id="escape" hidden></div>
-      </div>
-      <div class="after"><button class="linkbtn" id="edit" type="button">Popravi prijavo</button><button class="linkbtn" id="another" type="button">Prijavi še nekoga</button></div>
-    </div>
-  </section>
-
-
-  <!-- after the party -->
-  <section id="over" class="sec" hidden>
-    <div class="vt" aria-hidden="true"><span>Hvala</span></div>
-    <div class="band pad">
-      <h2>Odprtje je mimo.</h2>
-      <p>Prepozno za zabavo, ne pa za kavo. Se vidimo v kavarni.</p>
-    </div>
-  </section>
-
-
-  <div class="fine sec">
-    <div class="vt" aria-hidden="true"><span>Drobni tisk</span></div>
-    <div class="pad">
-    <section class="priv" id="zasebnost" aria-labelledby="privTitle">
-      <h2 id="privTitle">Zasebnost</h2>
-      <p>Upravljavec je Bid d.o.o., Tacenska cesta 95, 1000 Ljubljana (Kaval Group). Ime, telefon, število oseb in odgovor, od kod veš za dogodek, uporabimo za pripravo tega dogodka, da ti sporočimo, če se kaj spremeni, in da te povabimo na naslednje dogodke Kaval Group. Pravna podlaga je tvoja prijava (člen 6(1)(b) GDPR), za vabila na naslednje dogodke pa naš zakoniti interes (člen 6(1)(f) GDPR).</p>
-      <p>Podatki so v Googlovi preglednici, zunaj Kaval Group jih ne posredujemo. Hranimo jih, dokler ne zahtevaš izbrisa. Če vabil ne želiš več, nam piši in podatke izbrišemo. Vpogled, popravek, izbris, omejitev ali prenos zahtevaš na <a href="mailto:bienale@kaval-group.si">bienale@kaval-group.si</a>. Pritožbo lahko vložiš pri Informacijskem pooblaščencu.</p>
-      <p>Stran nima analitike in ne uporablja piškotkov. Ponudnik gostovanja strani lahko zaradi varnosti beleži IP-naslove obiskovalcev. Prijava ostane shranjena tudi v tem brskalniku, da jo lahko popraviš. Izbriše se, ko stran odpreš po dogodku.</p>
-    </section>
-    <footer class="foot">Kavarna v gradu Tivoli, Bid d.o.o., Kaval Group.<br>Vprašanja: <a href="mailto:bienale@kaval-group.si">bienale@kaval-group.si</a></footer>
-
-    </div>
-  </div>
 </main>
-</div>
+
+<footer class="sec fine">
+  <div class="pad">
+    <p>Cafe Grad Tivoli · Kaval Group<br>Pod turnom 3, 1000 Ljubljana<br>BID d.o.o., Tacenska cesta 95, 1000 Ljubljana · ID za DDV: SI11994576<br>Vprašanja: <a href="mailto:bienale@kaval-group.si">bienale@kaval-group.si</a></p>
+    <p>Stran nima analitike in ne uporablja piškotkov. Ponudnik gostovanja strani lahko zaradi varnosti beleži IP-naslove obiskovalcev. Za vpogled ali izbris svojih podatkov piši na isti naslov.</p>
+  </div>
+</footer>
 
 <script>
 (function () {
   'use strict';
-  var C = window.RSVP_CONFIG || {};
-  var EVENT = {
-    title: 'Odprtje kavarne v gradu Tivoli',
-    startUtc: '20261219T160000Z',   // 17.00 Ljubljana (CET = UTC+1)
-    endUtc: '20261219T220000Z',     // 23.00
-    location: 'Grad Tivoli, Pod turnom 3, 1000 Ljubljana (stavba MGLC)',
-    details: 'Kavarna v gradu Tivoli se znova odpira. Ob 18.30 razkrijemo novo ime, potem igra DJ. Vstop je prost. Grad Tivoli, Pod turnom 3, na koncu Jakopičevega sprehajališča.'
-  };
-  var ICS_PATH = 'assets/odprtje.ics';
-  var CLOSE_AT = Date.UTC(2026, 11, 19, 22, 0, 0);   // 23.00 Ljubljana on the night: form closes, stored sign-up is wiped
-  var KEY = 'odprtje-19-12:v1';
-  var CAL_HASH = '#koledar';
-
-  var $ = function (id) { return document.getElementById(id); };
-  var ua = navigator.userAgent || '';
-  var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  var isAndroid = /Android/i.test(ua);
-  var isInApp = /Instagram|FBAN|FBAV|FB_IAB|FBIOS|Messenger|Line\/|TikTok|musical_ly|Snapchat|Twitter/i.test(ua);
-  function calm() { try { return !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) { return false; } }
-
-  // ---------- storage (never trusted, never required; memory copy for blocked storage) ----------
-  var mem = null;
-  function sGet() { var v = null; try { v = JSON.parse(window.localStorage.getItem(KEY)); } catch (e) {} return v || mem; }
-  function sSet(v) { mem = v; try { window.localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {} }
-  function sDel() { mem = null; try { window.localStorage.removeItem(KEY); } catch (e) {} }
-
-  // ---------- validation (same rules as Code.gs) ----------
-  var INVISIBLE = /[\u200B-\u200F\u202A-\u202E\u2060-\u2069\uFEFF]/g;
-  function normName(s) {
-    s = String(s == null ? '' : s).replace(INVISIBLE, '').replace(/[\u0000-\u001F\u007F]/g, ' ').replace(/\s+/g, ' ').trim();
-    return Array.from(s).slice(0, 80).join('');
-  }
-  function nameOk(s) {
-    var letters = (s.match(/[A-Za-z\u00C0-\u024F\u0370-\u03FF\u0400-\u04FF]/g) || []).length;
-    try { letters = (s.match(new RegExp('\\p{L}', 'gu')) || []).length; } catch (e) {}   // old browsers: fallback above
-    return letters >= 2;
-  }
-  // Returns '+386xxxxxxxx' (Slovene), '+<digits>' (foreign) or null.
-  function normPhone(raw) {
-    var s = String(raw == null ? '' : raw).replace(INVISIBLE, '').replace(/[\u2010-\u2015\u2212]/g, '-').replace(/[\u00A0\u2007\u202F]/g, ' ').trim();
-    if (!s || s.length > 24) return null;
-    if (/[^\d\s+()\/.\-]/.test(s)) return null;
-    var plus = /^\+/.test(s);
-    if (s.slice(plus ? 1 : 0).indexOf('+') >= 0) return null;
-    var d = s.replace(/\D/g, '');
-    if (!plus && d.indexOf('00') === 0) { plus = true; d = d.slice(2); }
-    if (plus || /^386[1-9]\d{7}$/.test(d)) {
-      if (d.indexOf('386') === 0) {
-        var n = d.slice(3);
-        if (n.charAt(0) === '0') n = n.slice(1);           // "+386 041 ..." is a common slip
-        return /^[1-9]\d{7}$/.test(n) ? '+386' + n : null;
-      }
-      return (plus && /^[1-9]\d{7,14}$/.test(d)) ? '+' + d : null;
-    }
-    if (/^0[1-9]\d{7}$/.test(d)) return '+386' + d.slice(1);
-    return null;
-  }
-  window.__odprtje = { normPhone: normPhone, normName: normName, nameOk: nameOk };
-
-  function firstWord(n) {
-    var w = Array.from((n.split(' ')[0] || '')).slice(0, 30).join('');
-    return w ? w.charAt(0).toLocaleUpperCase('sl') + w.slice(1) : '';
-  }
-  function people(c) {
-    return c === '1' ? '1 oseba' : c === '2' ? '2 osebi' : c === '3' ? '3 osebe' : '4 ali več oseb';
-  }
-
-  // ---------- field errors ----------
-  function setErr(field, msg) {
-    var el = $(field + 'Err'), target = field === 'count' ? $('countChips') : $(field);
-    if (msg) { el.textContent = msg; el.hidden = false; target.setAttribute('aria-invalid', 'true'); }
-    else { el.textContent = ''; el.hidden = true; target.removeAttribute('aria-invalid'); }
-  }
-  function countVal() { var c = document.querySelector('input[name=count]:checked'); return c ? c.value : ''; }
-  function srcVal() {
-    return Array.prototype.map.call(document.querySelectorAll('input[name=src]:checked'), function (x) { return x.value; }).join(', ');
-  }
-  var MSG = {
-    nameEmpty: 'Vpiši ime in priimek.',
-    nameBad: 'Ime naj ima vsaj dve črki.',
-    phoneEmpty: 'Vpiši telefonsko številko.',
-    phoneBad: 'Številka ni pravilna. Primer: 041 234 567 ali +386 41 234 567. Tujo številko začni s + in klicno kodo države.',
-    count: 'Izberi, koliko vas pride.'
-  };
-  function checkName() {
-    var v = normName($('name').value);
-    setErr('name', !v ? MSG.nameEmpty : (nameOk(v) ? '' : MSG.nameBad));
-    return v && nameOk(v) ? v : null;
-  }
-  function checkPhone() {
-    var raw = $('phone').value.trim(), p = normPhone(raw);
-    setErr('phone', !raw ? MSG.phoneEmpty : (p ? '' : MSG.phoneBad));
-    return p;
-  }
-  function checkCount() { var c = countVal(); setErr('count', c ? '' : MSG.count); return c || null; }
-
-  $('name').addEventListener('blur', function () { if ($('name').value.trim()) checkName(); });
-  $('phone').addEventListener('blur', function () { if ($('phone').value.trim()) checkPhone(); });
-  $('name').addEventListener('input', function () { if (!$('nameErr').hidden) checkName(); });
-  $('phone').addEventListener('input', function () { if (!$('phoneErr').hidden) checkPhone(); });
-  var COUNT_HINT = 'Štej tudi sebe.', CREW_HINT = 'Cela ekipa? Top, kar pridite.';
-  function countHint() {
-    var v = countVal(); $('countHint').textContent = v === '4+' ? CREW_HINT : COUNT_HINT;
-    var cl = $('crewLive'); if (cl) { try { cl.innerHTML = v ? stickMen(v === '4+' ? 4 : parseInt(v, 10), true) : ''; } catch (e) {} }
-  }
-  Array.prototype.forEach.call(document.querySelectorAll('input[name=count]'), function (r) {
-    r.addEventListener('change', function () { countHint(); if (!$('countErr').hidden) checkCount(); });
-  });
-
-  // ---------- hand-drawn stick men (same marker style as the GimKr story), one per guest ----------
-  var TAGS = document.documentElement.getAttribute('data-tags') === '1';   // direction C: everyone wears a name tag
-  function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
-  function smooth(p) {
-    var d = 'M' + p[0][0].toFixed(1) + ',' + p[0][1].toFixed(1), P = [p[0]].concat(p, [p[p.length - 1]]);
-    for (var i = 1; i < P.length - 2; i++) {
-      var a = P[i - 1], b = P[i], c = P[i + 1], e = P[i + 2];
-      d += ' C' + (b[0] + (c[0] - a[0]) / 6).toFixed(1) + ',' + (b[1] + (c[1] - a[1]) / 6).toFixed(1) + ' ' +
-        (c[0] - (e[0] - b[0]) / 6).toFixed(1) + ',' + (c[1] - (e[1] - b[1]) / 6).toFixed(1) + ' ' + c[0].toFixed(1) + ',' + c[1].toFixed(1);
-    }
-    return d;
-  }
-  function stickMen(n, wave) {
-    var R = rng(7), u = function (a, b) { return a + (b - a) * R(); }, out = [], delay = 0;
-    function path(d, w, cls) { out.push('<path pathLength="1"' + (cls ? ' class="' + cls + '"' : '') + ' d="' + d + '" stroke-width="' + (w + u(-.5, .5)).toFixed(1) + '" style="animation-delay:' + (delay += 0.045).toFixed(2) + 's"/>'); }
-    function jag(a, b, j) {
-      var L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, k = Math.max(3, Math.round(L / 11)), nx = -(b[1] - a[1]) / L, ny = (b[0] - a[0]) / L;
-      var pts = [];
-      for (var i = 0; i <= k; i++) { var t = i / k, o = (i > 0 && i < k) ? u(-j, j) : u(-j / 2, j / 2); pts.push([a[0] + (b[0] - a[0]) * t + nx * o, a[1] + (b[1] - a[1]) * t + ny * o]); }
-      return pts;
-    }
-    function line(a, b, j, cls) { path(smooth(jag(a, b, j || 1.1)), 3.6, cls); }
-    // Closed wobbly ring: no overshoot, no tail, so nothing sticks out of a head.
-    function circle(c, r, w, cls) {
-      var n = 10, a0 = u(0, 6.28), pts = [];
-      for (var i = 0; i < n; i++) { var g = a0 + i / n * 6.2832, rr = r * (1 + u(-.045, .045)); pts.push([c[0] + rr * Math.cos(g), c[1] + rr * Math.sin(g) * 1.04]); }
-      var d = 'M' + pts[0][0].toFixed(1) + ',' + pts[0][1].toFixed(1);
-      for (i = 0; i < n; i++) {
-        var a = pts[(i + n - 1) % n], b = pts[i], q = pts[(i + 1) % n], e = pts[(i + 2) % n];
-        d += ' C' + (b[0] + (q[0] - a[0]) / 6).toFixed(1) + ',' + (b[1] + (q[1] - a[1]) / 6).toFixed(1) + ' ' +
-          (q[0] - (e[0] - b[0]) / 6).toFixed(1) + ',' + (q[1] - (e[1] - b[1]) / 6).toFixed(1) + ' ' + q[0].toFixed(1) + ',' + q[1].toFixed(1);
-      }
-      path(d + 'Z', w || 3.4, cls);
-    }
-    // wave = the last man waves: upper arm out to the side, elbow bent, forearm up well clear of the head, two small motion marks
-    var h = 140, d = 86, feet = h + 6 + (wave ? 4 : 0), x0 = 34, cx = [];
-    for (var i = 0; i < n; i++) cx.push(x0 + i * d);
-    var joints = []; for (i = 0; i < n - 1; i++) joints.push([(cx[i] + cx[i + 1]) / 2, feet - .45 * h]);
-    for (i = 0; i < n; i++) {
-      var x = cx[i], sh = [x, feet - .76 * h], hip = [x, feet - .42 * h], hc = [x + 1, feet - .88 * h - 2], r = .085 * h, st = .11 * h * (i % 2 ? .8 : 1);
-      circle(hc, r, 0, 'head');
-      line([x, feet - .79 * h + 2], hip, 1.1, 'neck');
-      if (TAGS) out.push('<rect class="tag" x="' + (x - 11) + '" y="' + (feet - .7 * h).toFixed(1) + '" width="22" height="15" rx="2.5"/><rect class="tag tagw" x="' + (x - 8.5) + '" y="' + (feet - .7 * h + 5.5).toFixed(1) + '" width="17" height="7" rx="1"/>');
-      line(hip, [x + st, feet]); line(hip, [x - st, feet - 2]);
-      line([x + st, feet], [x + st + 8, feet]); line([x - st, feet - 2], [x - st + 8, feet - 2]);
-      line(sh, i > 0 ? joints[i - 1] : [x - .15 * h, feet - .4 * h], 1.3);
-      if (i === n - 1 && wave) {
-        var el = [x + .21 * h, feet - .66 * h], hand = [x + .3 * h, feet - .97 * h];
-        // one stroke shoulder -> elbow -> hand, like a marker that never lifts
-        var a1 = jag(sh, el, 1), a2 = jag(el, hand, 1);
-        path(smooth(a1.concat(a2.slice(1))), 3.6, 'arm');
-        path(smooth([[hand[0] + 8, hand[1] - 3], [hand[0] + 11.5, hand[1] + 3], [hand[0] + 10.5, hand[1] + 10]]), 2.4, 'mark');
-        path(smooth([[hand[0] + 14, hand[1] - 1], [hand[0] + 18, hand[1] + 6], [hand[0] + 16.5, hand[1] + 14]]), 2.4, 'mark');
-      } else line(sh, i < n - 1 ? joints[i] : [x + .15 * h, feet - .4 * h], 1.3);
-      delay += 0.1;
-      out.push('<circle class="face" cx="' + (hc[0] - r * .35).toFixed(1) + '" cy="' + (hc[1] - r * .15).toFixed(1) + '" r="1.6" style="animation-delay:' + delay.toFixed(2) + 's"/>');
-      out.push('<circle class="face" cx="' + (hc[0] + r * .4).toFixed(1) + '" cy="' + (hc[1] - r * .15).toFixed(1) + '" r="1.6" style="animation-delay:' + delay.toFixed(2) + 's"/>');
-      path(smooth([[hc[0] - r * .35, hc[1] + r * .35], [hc[0], hc[1] + r * .55], [hc[0] + r * .4, hc[1] + r * .3]]), 2.2, 'mouth');
-    }
-    for (i = 0; i < joints.length; i++) circle([joints[i][0] + 1, joints[i][1] + 2], 3.6, 3, 'grip');
-    var w = x0 * 2 + (n - 1) * d + (wave ? 34 : 0);
-    return '<svg viewBox="0 0 ' + w + ' ' + (feet + 6) + '" width="' + w + '" height="' + (feet + 6) + '" xmlns="http://www.w3.org/2000/svg">' + out.join('') + '</svg>';
-  }
-
-  // ---------- views ----------
-  function status(msg, bad) { var s = $('status'); s.textContent = msg || ''; s.className = 'status' + (bad ? ' bad' : ''); }
-  function busy(on, text) {
-    var b = $('go'), lab = $('goLab'); b.disabled = !!on;
-    lab.innerHTML = '';
-    if (on) { var sp = document.createElement('span'); sp.className = 'spin'; sp.setAttribute('aria-hidden', 'true'); lab.appendChild(sp); }
-    lab.appendChild(document.createTextNode(on ? (text || 'Pošiljam \u2026') : 'Pridem'));
-  }
-  function scrollTo(el) {
-    try { el.scrollIntoView({ block: 'start', behavior: calm() ? 'auto' : 'smooth' }); } catch (e) { try { el.scrollIntoView(); } catch (er) {} }
-  }
-  function show(v, focus) {
-    $('ask').hidden = v !== 'ask';
-    $('done').hidden = v !== 'done';
-    $('over').hidden = v !== 'over';
-    if (v === 'done') {
-      buildCalendar();
-      if (focus) { scrollTo($('done')); try { $('doneTitle').focus({ preventScroll: true }); } catch (e) {} }
-    }
-  }
-  function fillDone(rec, mode) {
-    // mode: 'new' | 'updated' | 'again' (reload) | 'calendar' (Safari/Chrome escape without a stored sign-up)
-    var cal = mode === 'calendar';
-    var fw = cal ? '' : firstWord(rec.name || '');
-    $('doneTitle').textContent = cal ? 'Odprtje v soboto, 19. 12.' : (fw ? 'Hvala, ' + fw + '!' : 'Hvala!');
-    $('doneBandSub').textContent = cal ? 'Od 17.00, Grad Tivoli. Ob 18.30 razkrijemo novo ime.' : (rec.count === '1' ? 'Si na seznamu. Ime izveš v soboto ob 18.30.' : 'Ste na seznamu. Ime izveste v soboto ob 18.30.');
-    $('crew').hidden = cal; $('doneLine').hidden = cal; $('doneSub').hidden = cal; $('edit').parentNode.hidden = cal; $('signup').hidden = !cal;
-    if (cal) return;
-    $('doneLine').textContent = (mode === 'updated' ? 'Prijavo smo posodobili: ' : mode === 'again' ? 'Prijava je že zabeležena: ' : 'Prijava je zabeležena: ') + people(rec.count) + '.';
-    var n = rec.count === '4+' ? 4 : (parseInt(rec.count, 10) || 1);
-    $('crew').innerHTML = stickMen(n, true);   // the last one in the row waves
-    $('crew').className = 'crew' + (mode === 'again' ? '' : ' draw');
-  }
-
-  // ---------- calendar ----------
-  function absUrl(p) { try { return new URL(p, location.href).href; } catch (e) { return p; } }
-  function googleUrl() {
-    return 'https://calendar.google.com/calendar/render?action=TEMPLATE' +
-      '&text=' + encodeURIComponent(EVENT.title) +
-      '&dates=' + EVENT.startUtc + '/' + EVENT.endUtc +
-      '&ctz=Europe%2FLjubljana' +
-      '&location=' + encodeURIComponent(EVENT.location) +
-      '&details=' + encodeURIComponent(EVENT.details);
-  }
-  // Android: hand a URL to Chrome from inside Instagram's WebView; falls back to the URL itself.
-  function chromeIntent(url) {
-    return 'intent://' + url.replace(/^https?:\/\//, '') + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(url) + ';end';
-  }
-  function linkBtn(href, text, id) {
-    var el = document.createElement('a');
-    el.href = href; el.className = 'btn'; el.textContent = text; el.id = id;
-    if (id === 'calGoogle') { el.target = '_blank'; el.rel = 'noopener noreferrer'; }
-    return el;
-  }
-  function pageUrl() { return location.origin + location.pathname + CAL_HASH; }
-  var calBuilt = false;
-  function buildCalendar() {
-    if (calBuilt) return; calBuilt = true;
-    var box = $('calBtns'), hint = $('calHint'), esc = $('escape');
-    var g = googleUrl();
-    // Instagram's iPhone browser can't open an .ics (tested 12.11.2026 on the birthday page) and is not signed in to Google:
-    // the reliable route is Safari/Chrome. The page address carries #koledar, so the browser opens straight on these buttons.
-    var iosApp = isIOS && isInApp, droidApp = isAndroid && isInApp;
-    if (iosApp || droidApp) { try { history.replaceState(null, '', location.pathname + location.search + CAL_HASH); } catch (e) {} }
-    var apple = linkBtn(absUrl(ICS_PATH), isAndroid ? 'Drug koledar (.ics)' : 'Apple koledar', 'calIcs');
-    var google = linkBtn(droidApp ? chromeIntent(g) : g, 'Google koledar', 'calGoogle');
-    if (isAndroid || iosApp) { google.classList.add('primary'); box.appendChild(google); box.appendChild(apple); }
-    else { apple.classList.add('primary'); box.appendChild(apple); box.appendChild(google); }
-    if (iosApp) {
-      apple.addEventListener('click', function (e) { e.preventDefault(); var c = esc.querySelector('button, input'); if (c) try { c.focus(); } catch (er) {} });
-      hint.textContent = 'V Instagramu se koledar ne odpre vedno. Tapni ⋯ zgoraj desno in izberi »Open in external browser«. Stran se odpre v Safariju, točno tukaj.';
-      hint.hidden = false;
-      var copy = document.createElement('button');
-      copy.type = 'button'; copy.textContent = 'Kopiraj povezavo za Safari';
-      copy.addEventListener('click', function () { copyLink(copy); });
-      esc.appendChild(copy); esc.hidden = false;
-    } else if (droidApp) {
-      hint.textContent = 'Ne dela? Tapni ⋮ zgoraj desno in izberi »Open in Chrome«.';
-      hint.hidden = false;
-    }
-  }
-  function copyLink(btn) {
-    var url = pageUrl();
-    var done = function (ok) {
-      if (ok) { btn.textContent = 'Kopirano. Prilepi v Safari.'; return; }
-      var inp = document.createElement('input');
-      inp.readOnly = true; inp.value = url; inp.setAttribute('aria-label', 'Povezava');
-      btn.parentNode.replaceChild(inp, btn);
-      try { inp.focus(); inp.select(); inp.setSelectionRange(0, url.length); } catch (e) {}
-    };
-    try {
-      if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(url).then(function () { done(true); }, function () { done(legacyCopy(url)); });
-        return;
-      }
-    } catch (e) {}
-    done(legacyCopy(url));
-  }
-  function legacyCopy(text) {
-    try {
-      var ta = document.createElement('textarea');
-      ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.top = '-1000px';
-      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
-      var ok = document.execCommand('copy'); document.body.removeChild(ta); return !!ok;
-    } catch (e) { return false; }
-  }
-
-  // ---------- API ----------
-  var api = typeof C.apiUrl === 'string' ? C.apiUrl.trim() : '';
-  var apiReady = /^https:\/\/script\.google(usercontent)?\.com\//.test(api) || /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?\//.test(api) || /^\/[^\/]/.test(api);
-  var NO_RETRY = { rate: 1, invalid: 1 };
-  function callOnce(body, timeoutMs) {
-    var ctrl = window.AbortController ? new AbortController() : null;
-    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, timeoutMs);
-    // text/plain keeps it a "simple" request: no CORS preflight, which Apps Script cannot answer.
-    return fetch(api, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body),
-      cache: 'no-store', redirect: 'follow', credentials: 'omit', signal: ctrl ? ctrl.signal : undefined })
-      .then(function (r) { return r.text(); })
-      .then(function (txt) {
-        clearTimeout(timer);
-        var j; try { j = JSON.parse(txt); } catch (e) { throw new Error('bad-json'); }
-        if (!j || typeof j !== 'object') throw new Error('bad-json');
-        if (j.ok === false && !NO_RETRY[j.error]) throw new Error(j.error || 'server');
-        return j;
-      }, function (e) { clearTimeout(timer); throw e; });
-  }
-  // Retries with backoff + jitter until a total deadline. Safe to repeat: the backend dedupes by phone and by submission id.
-  function call(body, perTryMs, deadlineMs, maxTries) {
-    var attempt = 0, t0 = Date.now();
-    return new Promise(function (resolve, reject) {
-      (function go() {
-        attempt++;
-        var left = deadlineMs - (Date.now() - t0);
-        callOnce(body, Math.max(1500, Math.min(perTryMs, left))).then(resolve, function (err) {
-          var wait = Math.min(6000, 1000 * Math.pow(2, attempt - 1)) + Math.floor(Math.random() * 800);
-          if (attempt >= maxTries || Date.now() - t0 + wait + 1500 > deadlineMs) return reject(err);
-          setTimeout(go, wait);
-        });
-      })();
+  // The earlier version of this page kept a visitor's own form data in this browser and promised to delete it.
+  try { window.localStorage.clear(); } catch (e) {}
+  // Holiday rows disappear after their day (Ljubljana time).
+  try {
+    var p = {};
+    new Intl.DateTimeFormat('en-US', { timeZone: 'Europe/Ljubljana', year: 'numeric', month: '2-digit', day: '2-digit' })
+      .formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
+    var today = p.year + '-' + p.month + '-' + p.day;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-day]'), function (li) {
+      if (li.getAttribute('data-day') < today) li.parentNode.removeChild(li);
     });
-  }
-  function newSid() {
-    try { var a = new Uint32Array(2); crypto.getRandomValues(a); return a[0].toString(36) + a[1].toString(36); } catch (e) { return Date.now().toString(36) + Math.random().toString(36).slice(2); }
-  }
-
-  // ---------- submit ----------
-  var sending = false, editing = false;
-  $('form').addEventListener('submit', function (ev) {
-    ev.preventDefault();
-    if (sending) return;
-    status('');
-    var name = checkName(), phone = checkPhone(), count = checkCount();
-    if (!name || !phone || !count) {
-      var first = !name ? $('name') : !phone ? $('phone') : document.querySelector('input[name=count]');
-      try { first.focus(); } catch (e) {}
-      status('Popravi označena polja.', true);
-      return;
-    }
-    if (Date.now() >= CLOSE_AT) { show('over'); return; }
-    if (!apiReady) { status('Prijave še niso odprte. Poskusi malo pozneje.', true); return; }
-    var prev = sGet();
-    var rec = { name: name, phone: phone, count: count, src: srcVal() };
-    var body = { name: name, phone: phone, count: count, src: rec.src, website: $('website').value, sid: newSid(), v: 2 };
-    // Number fixed via "Popravi prijavo": the server moves the row, but only if the name is unchanged (a friend on the same phone gets a new row).
-    if (editing && prev && prev.phone && prev.phone !== phone) body.prev = prev.phone;
-    sending = true; busy(true);
-    var slow = setTimeout(function () { if (sending) busy(true, 'Še trenutek \u2026'); }, 6000);
-    call(body, 15000, 30000, 4).then(function (j) {
-      clearTimeout(slow); sending = false; busy(false);
-      if (j.ok === false && j.error === 'rate') { status('Trenutno se prijavlja veliko ljudi hkrati. Počakaj minuto in tapni »Pridem« še enkrat.', true); return; }
-      if (j.ok === false && j.error === 'invalid') {
-        if (j.field === 'name') setErr('name', MSG.nameBad);
-        else if (j.field === 'count') setErr('count', MSG.count);
-        else setErr('phone', MSG.phoneBad);
-        status('Popravi označena polja.', true);
-        return;
-      }
-      rec.at = Date.now();
-      editing = false;
-      sSet(rec);
-      fillDone(rec, j.updated ? 'updated' : 'new');
-      show('done', true);
-    }, function () {
-      clearTimeout(slow); sending = false; busy(false);
-      status('Prijava ni uspela. Preveri internet in tapni »Pridem« še enkrat.', true);
-    });
-  });
-
-  function openForm(r) {
-    r = r || {};
-    $('name').value = r.name || '';
-    $('phone').value = r.phone || '';
-    setErr('name', ''); setErr('phone', ''); setErr('count', '');
-    Array.prototype.forEach.call(document.querySelectorAll('input[name=count]'), function (x) { x.checked = x.value === r.count; });
-    countHint();
-    var srcs = String(r.src || '').split(', ');
-    Array.prototype.forEach.call(document.querySelectorAll('input[name=src]'), function (x) { x.checked = srcs.indexOf(x.value) >= 0; });
-    show('ask');
-    scrollTo($('ask'));
-    try { $('name').focus({ preventScroll: true }); } catch (e) {}
-  }
-  $('edit').addEventListener('click', function () {
-    editing = true;
-    openForm(sGet());
-    status('Popravi, kar želiš, in tapni »Pridem«. Prijava se posodobi.');
-  });
-  $('signup').addEventListener('click', function () { editing = false; openForm(null); status(''); });
-  $('another').addEventListener('click', function () { editing = false; openForm(null); status('Vpiši podatke za naslednjo osebo in tapni »Pridem«.'); });
-
-  try { $('waver').innerHTML = stickMen(1, true); } catch (e) {}
-
-  // jump links on the top screen: go to whatever is showing (form, thank-you or the after-party note)
-  Array.prototype.forEach.call(document.querySelectorAll('[data-jump]'), function (a) {
-    a.addEventListener('click', function (e) {
-      var t = !$('ask').hidden ? $('ask') : !$('done').hidden ? $('done') : $('over');
-      if (!t) return; e.preventDefault(); scrollTo(t);
-      if (t.id === 'ask') try { $('name').focus({ preventScroll: true }); } catch (er) {}
-    });
-  });
-
-  // ---------- start ----------
-  if (Date.now() >= CLOSE_AT) { sDel(); show('over'); }
-  else {
-    var saved = sGet();
-    if (saved && saved.name && saved.phone && saved.count) { fillDone(saved, 'again'); show('done'); }
-    else if (location.hash === CAL_HASH) { fillDone({}, 'calendar'); show('done'); }
-    // Opened from Instagram via "Open in external browser" / the copied link: land on the calendar buttons.
-    if (location.hash === CAL_HASH && !$('done').hidden) {
-      var jump = function () { try { $('done').scrollIntoView({ block: 'start' }); } catch (e) {} };   // band + sign-up + calendar fit one phone screen
-      jump(); window.addEventListener('load', jump);
-      if (document.fonts && document.fonts.ready) document.fonts.ready.then(jump);
-    }
-  }
+    var hol = document.getElementById('prazniki');
+    if (hol && !hol.querySelector('[data-day]')) hol.parentNode.removeChild(hol);
+  } catch (e) {}
 })();
 </script>
 </body>
